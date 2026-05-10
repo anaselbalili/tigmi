@@ -17,20 +17,28 @@ export function Navbar() {
   const openDrawer = useCartStore((state) => state.openDrawer)
 
   const navLinks = [
-    { label: 'Shop', href: '#featured-products' },
-    { label: 'Favorites', href: '#favorites' },
-    { label: 'Our Story', href: '#our-story' },
+    { label: 'Boutique', href: '#featured-products' },
+    { label: 'Favoris', href: '#favorites' },
+    { label: 'Notre histoire', href: '#our-story' },
     { label: 'Contact', href: '#contact' },
   ]
 
+  const navLinkDesktopClassName =
+    'font-prata text-[16px] text-tigmi-stone hover:text-tigmi-gold underline-offset-[6px] decoration-tigmi-gold/90 hover:underline transition-colors duration-300'
+
+  const navLinkMobileClassName =
+    'block text-center font-prata text-[16px] text-white hover:text-tigmi-gold underline-offset-[6px] decoration-tigmi-gold/90 hover:underline transition-all duration-300 hover:scale-[1.02] py-3 cursor-pointer'
+
   return (
-    <nav className="sticky top-0 z-30 bg-tigmi-dark text-tigmi-sand shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <nav
+      className="sticky top-0 z-30 border-b border-tigmi-border/40 bg-[#F4F2ED] text-tigmi-dark shadow-sm"
+    >
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
+        <div className="flex items-center justify-between gap-4 py-4 sm:py-5 min-h-18">
           <div className="flex items-center justify-between gap-20">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <Image src="/logo.svg" alt="TIGMI Logo" width={55} height={40}/>
+            <Image src="/logo.svg" alt="TIGMI Logo" width={74} height={61} />
           </div>
 
           {/* Desktop Nav Links */}
@@ -39,7 +47,7 @@ export function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-tigmi-stone hover:text-tigmi-gold transition-colors font-inter text-sm"
+                className={navLinkDesktopClassName}
               >
                 {link.label}
               </a>
@@ -52,7 +60,7 @@ export function Navbar() {
 
             <button
               onClick={openDrawer}
-              className="relative text-tigmi-sand hover:text-tigmi-gold transition-colors"
+              className="relative text-tigmi-dark hover:text-tigmi-terracotta transition-colors"
               aria-label="Open cart"
             >
                <Image src="/bag.svg" alt="Bag" color='black' width={30} height={24} />
@@ -81,7 +89,7 @@ export function Navbar() {
             </a>*/}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-tigmi-sand hover:text-tigmi-gold transition-colors"
+              className="md:hidden text-tigmi-dark hover:text-tigmi-terracotta transition-colors"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -116,7 +124,7 @@ export function Navbar() {
                     key={link.label}
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="block text-center text-white font-bold text-3xl font-garamond hover:text-tigmi-gold hover:scale-105 transition-all duration-300 cursor-pointer"
+                    className={navLinkMobileClassName}
                   >
                     {link.label}
                   </a>

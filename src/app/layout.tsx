@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import {
+  Cormorant_Garamond,
+  Inter,
+  Playfair_Display,
+  Prata,
+} from 'next/font/google'
 import './globals.css'
 import { LayoutClient } from './LayoutClient'
 
 const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-cormorant-garamond',
   weight: ['400', '500', '600', '700'],
 })
@@ -12,6 +17,18 @@ const cormorantGaramond = Cormorant_Garamond({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+})
+
+const prata = Prata({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-prata-loaded',
+})
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-playfair-display',
+  weight: ['700'],
 })
 
 export const metadata: Metadata = {
@@ -34,11 +51,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${inter.variable} h-full antialiased`}
+      className={`${cormorantGaramond.variable} ${inter.variable} ${prata.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body 
         className="min-h-screen flex flex-col bg-tigmi-sand"
         style={{
+          backgroundColor: '#FAF8F5',
           backgroundImage: 'url(/pattern.png)',
           backgroundRepeat: 'repeat',
           backgroundSize: '1500px 800px',

@@ -19,7 +19,7 @@ export function Newsletter() {
 
   return (
     <section id="contact" className="bg-tigmi-dark text-tigmi-sand py-16 md:py-24">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-5 lg:px-3 text-center">
         {/* Heading */}
         <h2 className="font-garamond text-4xl md:text-5xl font-bold text-tigmi-gold mb-4">
           Join the Tigmi Family

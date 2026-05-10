@@ -43,6 +43,7 @@ type CartStore = {
   clearCart: () => void
   openDrawer: () => void
   closeDrawer: () => void
+  hydrateFavorites: () => void
   toggleFavorite: (productId: string) => void
   removeFavorite: (productId: string) => void
   isFavorite: (productId: string) => boolean

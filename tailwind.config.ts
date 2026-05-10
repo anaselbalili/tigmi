@@ -21,6 +21,8 @@ const config: Config = {
       fontFamily: {
         garamond: ['var(--font-cormorant-garamond)'],
         inter: ['var(--font-inter)'],
+        prata: ['var(--font-prata-loaded)', 'serif'],
+        playfair: ['var(--font-playfair-display)', 'serif'],
       },
     },
   },

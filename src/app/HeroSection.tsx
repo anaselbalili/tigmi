@@ -10,26 +10,37 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 export function HeroSection() {
   return (
-    <section className="bg-tigmi-dark text-tigmi-sand py-20 md:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-6">
-            <h4 className='text-[#A21F2A]'>Artisanat & Élégance</h4>
-            <h1 style={{ fontFamily: 'Playfair Display, serif' }} className="text-[#944C22] text-5xl md:text-6xl font-bold text-tigmi-gold leading-tight">
-             Là où tradition rencontre <span className="text-[#582913]">modernité</span> 
+    <section className="bg-tigmi-dark text-tigmi-sand pt-[92px] pb-14 md:pt-[96px] md:pb-16 lg:pt-[100px] lg:pb-20">
+      <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-6">
+        {/* Mobile: stacked; md+: text flush left, image flush right — space only between columns */}
+        <div className="flex w-full flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-0">
+          {/* Left — aligned to start */}
+          <div className="min-w-0 space-y-6 md:max-w-2xl lg:max-w-4xl shrink-0">
+            <h4
+              className="text-[24px] text-[#A21F2A]"
+              style={{
+                fontFamily:
+                  'var(--font-cormorant-garamond), ui-serif, Georgia, serif',
+              }}
+            >
+             ARTISANAT & ÉLÉGANCE
+            </h4>
+            <h1 className="font-playfair text-[clamp(1.875rem,9vw,86px)] font-bold leading-[1.08] text-[#944C22]">
+              Là où tradition rencontre
+              <span className="text-[#582913]"> modernité</span>
             </h1>
-         
-           
-            <p className="text-tigmi-stone text-lg leading-relaxed max-w-lg">
-             Découvrez des pièces uniques façonnées par nos maîtres artisans. Du cuivre au zellige, nous redéfinissons l&apos;intérieur contemporain avec l&apos;âme du patrimoine marocain.
+
+            <p className="font-inter max-w-2xl text-[16px] text-tigmi-stone leading-relaxed">
+              Découvrez des pièces uniques façonnées par nos maîtres artisans. Du
+              cuivre au zellige, nous redéfinissons l&apos;intérieur contemporain
+              avec l&apos;âme du patrimoine marocain.
             </p>
 
             {/* CTA Button */}
             <div className="pt-4">
               <button 
                 onClick={() => window.location.hash = '#featured-products'}
-                className="inline-flex items-center gap-4 px-8 py-4 rounded-full font-garamond text-lg font-bold text-white transition-all hover:shadow-lg"
+                className="inline-flex items-center gap-4 px-8 py-3 rounded-full font-garamond text-lg  text-white transition-all hover:shadow-lg"
                 style={{ backgroundColor: '#944C22' }}
               >
                 Découvrez notre collection
@@ -38,11 +49,11 @@ export function HeroSection() {
                 </div>
               </button>
             </div>
-            <div className="flex items-center gap-5 bg-white border border-gray-200 rounded-[20px] p-4 max-w-[620px]">
+            <div className="flex items-center gap-5 bg-white border border-[#944C22] rounded-[20px] p-6 max-w-[706px]">
   
   {/* Left image */}
-  <div className="flex-shrink-0 w-[180px] h-[120px] rounded-[14px] overflow-hidden">
-    <Image src="/home.svg" width={180} height={120} alt="Moroccan room" className="w-full h-full object-cover" />
+  <div className="flex-shrink-0 w-[290px] h-[153px] rounded-[14px] overflow-hidden">
+    <Image src="/homereview.svg" width={290} height={153} alt="Moroccan room" className="w-full h-full object-cover" />
   </div>
 
   {/* Right content */}
@@ -55,30 +66,58 @@ export function HeroSection() {
         <Image src="/avatar3.svg" width={44} height={44} alt="" className="w-11 h-11 rounded-full border-2 border-white object-cover -ml-2.5 z-[1]" />
       </div>
       {/* Plus button */}
-      <div className="w-10 h-10 rounded-full bg-[#8B4A2A] flex items-center justify-center">
-        <span className="text-white flex justify-center items-center text-3xl font-light">+</span>
-      </div>
+      <Image src="/plusreview.svg" width={43} height={43} alt="Plus" />
     </div>
 
     {/* Title */}
-    <p className="font-['Playfair_Display'] text-xl font-bold text-[#8B4A2A] mb-1.5">
+    <p className="font-['Playfair_Display'] text-2xl font-bold text-[#8B4A2A] mb-1.5">
       Nos clients satisfaits
     </p>
 
     {/* Rating */}
     <div className="flex items-center gap-1.5">
       <span className="text-amber-400 text-lg">★</span>
-      <span className="text-sm text-gray-500">4,5 (12K+ Review)</span>
+      <span className="text-base font-semibold text-[#484646]">4,5 (12K+ Review)</span>
     </div>
   </div>
 
 </div>
           </div>
 
-          {/* Right Decorative Pattern */}
-          <div className="hidden h-[652] w-[489] rounded-t-[900px] rounded-b-3xl border border-[#944C22] md:flex items-center justify-center overflow-hidden">
-  <Image src="/home2.svg" width={400} height={400} alt="Moroccan Pattern" className="w-full h-auto pl-8 pt-1 rounded-t-[900px]" />
-</div>
+          {/* Right — ~423×623 per design; photo arch-clipped, flush to inner right edge; small inset top/bottom/left */}
+          <div className="relative hidden h-[622px] w-[423px] shrink-0 overflow-visible md:block">
+            <div className="relative h-full w-full overflow-hidden rounded-t-[900px] rounded-b-3xl border border-[#944C22]">
+              <div className="absolute bottom-3 left-4 right-0 top-3 z-0">
+                <div className="relative h-full w-full min-h-0 overflow-hidden rounded-t-[999px] rounded-b-3xl">
+                  <Image
+                    src="/home2.svg"
+                    alt="Poufs et artisanat marocain"
+                    fill
+                    sizes="423px"
+                    className="object-cover object-bottom-right"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+            <Image
+              src="/homeicon.svg"
+              alt=""
+              width={182}
+              height={182}
+              className="pointer-events-none absolute left-3 top-1/2 z-10 h-[181.73px] w-[181.73px] -translate-x-1/2 -translate-y-1/2 select-none"
+              aria-hidden
+            />
+          </div>
+        </div>
+      </div>
+      <div className="mt-10 flex items-center justify-center bg-[#944C22] px-4 py-8">
+        <div className="flex flex-wrap items-center justify-center gap-10 text-center font-playfair text-2xl text-white font-bold">
+          <span>Créations artisanales élégantes</span>
+          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden />
+          <span>Créations faites main</span>
+          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden />
+          <span>Chefs-d&apos;oeuvre créatifs</span>
         </div>
       </div>
     </section>

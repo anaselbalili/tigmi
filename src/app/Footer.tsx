@@ -10,7 +10,7 @@ import Image from 'next/image'
 export function Footer() {
   return (
     <footer className="bg-tigmi-dark text-tigmi-sand">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6 py-12">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}

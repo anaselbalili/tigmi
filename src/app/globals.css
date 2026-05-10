@@ -12,6 +12,11 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-cormorant-garamond);
+  /* Cormorant Garamond: Next injects --font-cormorant-garamond on <html> */
+  --font-garamond: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+  /* Prata: Next injects --font-prata-loaded on <html>; theme token avoids name clash with Tailwind’s font-prata utility */
+  --font-prata: var(--font-prata-loaded), ui-serif, Georgia, serif;
+  --font-playfair: var(--font-playfair-display), Georgia, 'Times New Roman', serif;
 }
 
 html {
@@ -19,7 +24,7 @@ html {
 }
 
 body {
-  background: #FBF7F0;
+  background: #FAF8F5;
   color: var(--foreground);
   font-family: var(--font-inter);
 }

@@ -12,7 +12,7 @@ export function FavoritesSection() {
 
   return (
     <section id="favorites" className="bg-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             <p className="text-tigmi-gold font-garamond text-lg tracking-widest mb-2">Favorites</p>

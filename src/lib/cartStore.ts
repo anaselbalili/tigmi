@@ -27,7 +27,7 @@ export const useCartStore = create<CartStore>((set, get) => {
 
   return {
     items: [],
-    favorites: loadFavorites(),
+    favorites: [],
     isDrawerOpen: false,
 
     addItem: (product, note) => {
@@ -79,6 +79,10 @@ export const useCartStore = create<CartStore>((set, get) => {
 
     closeDrawer: () => {
       set({ isDrawerOpen: false })
+    },
+
+    hydrateFavorites: () => {
+      set({ favorites: loadFavorites() })
     },
 
     toggleFavorite: (productId) => {

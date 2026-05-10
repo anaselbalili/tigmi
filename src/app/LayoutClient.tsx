@@ -5,7 +5,7 @@
 
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Navbar } from '@/components/Navbar'
 import { CartDrawer } from '@/components/CartDrawer'
 import { OrderModal } from '@/components/OrderModal'
@@ -19,6 +19,11 @@ export function LayoutClient({ children }: LayoutClientProps) {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
   const cartItems = useCartStore((state) => state.items)
   const clearCart = useCartStore((state) => state.clearCart)
+  const hydrateFavorites = useCartStore((state) => state.hydrateFavorites)
+
+  useEffect(() => {
+    hydrateFavorites()
+  }, [hydrateFavorites])
 
   const handleOrderSuccess = () => {
     clearCart()
