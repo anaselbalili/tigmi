@@ -5,7 +5,7 @@
 
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { X, CheckCircle } from 'lucide-react'
 import type { Product, OrderFormData, CartItem } from '@/types'
 import { Button } from './Button'
@@ -17,6 +17,7 @@ interface OrderModalProps {
   cartItems?: CartItem[]
   onSuccess?: () => void
   className?: string
+  initialSpecialRequests?: string
 }
 
 export function OrderModal({
@@ -26,6 +27,7 @@ export function OrderModal({
   cartItems,
   onSuccess,
   className = '',
+  initialSpecialRequests = '',
 }: OrderModalProps) {
   const [formData, setFormData] = useState<OrderFormData>({
     fullName: '',
@@ -33,11 +35,16 @@ export function OrderModal({
     whatsapp: '',
     city: '',
     country: '',
-    specialRequests: '',
+    specialRequests: initialSpecialRequests,
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!isOpen) return
+    setFormData((prev) => ({ ...prev, specialRequests: initialSpecialRequests }))
+  }, [initialSpecialRequests, isOpen])
 
   if (!isOpen) return null
 
@@ -242,9 +249,24 @@ export function OrderModal({
                   </div>
                 )}
 
-                <Button type="submit" variant="primary" className="w-full mt-6" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending order...' : 'Send Order Request'}
-                </Button>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full sm:w-auto"
+                    onClick={onClose}
+                  >
+                    Cancel Order
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="w-full"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending order...' : 'Send Order Request'}
+                  </Button>
+                </div>
               </form>
 
               {/* Order Summary Sidebar */}

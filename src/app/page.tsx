@@ -1,20 +1,30 @@
 import { HeroSection } from './HeroSection'
+import { AboutSection } from './AboutSection'
+import { HarmonySection } from './HarmonySection'
+import { ArtisantSection } from './ArtisantSection'
+import { CategoriesSection } from './CategoriesSection'
+import { HeritageCollectionSection } from './HeritageCollectionSection'
+import { ExperienceTigmiSection } from './ExperienceTigmiSection'
 import { FavoritesSection } from './FavoritesSection'
-import { FeaturedProducts } from './FeaturedProducts'
-import { WhyUs } from './WhyUs'
-import { Testimonials } from './Testimonials'
-import { Newsletter } from './Newsletter'
+import { InstagramSection } from './InstagramSection'
 import { Footer } from './Footer'
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <FavoritesSection />
-      <FeaturedProducts />
-      <WhyUs />
-      <Testimonials />
-      <Newsletter />
+      <AboutSection />
+      <HarmonySection />
+      <ArtisantSection />
+      <CategoriesSection />
+      <HeritageCollectionSection />
+      <ExperienceTigmiSection />
+      {/* <FavoritesSection /> */}
+      <InstagramSection />
+     {/* <FeaturedProducts /> */}
+     {/* <WhyUs /> */}
+      {/* <Testimonials /> */}
+   {/*   <Newsletter /> */}
       <Footer />
     </>
   )

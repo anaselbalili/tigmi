@@ -1,0 +1,126 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { ArrowUpRight, Play, X } from 'lucide-react'
+
+export function ArtisantSection() {
+  const modalVideoRef = useRef<HTMLVideoElement>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true)
+  }
+
+  const handleCloseModal = () => {
+    if (modalVideoRef.current) {
+      modalVideoRef.current.pause()
+      modalVideoRef.current.currentTime = 0
+    }
+    setIsModalOpen(false)
+  }
+
+  useEffect(() => {
+    if (!isModalOpen) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handleCloseModal()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isModalOpen])
+
+  useEffect(() => {
+    if (!isModalOpen || !modalVideoRef.current) return
+    void modalVideoRef.current.play()
+  }, [isModalOpen])
+
+  return (
+    <section id="artisant" className="bg-transparent py-16 md:py-20">
+      <div className="relative mx-auto max-w-[100rem] px-3 pb-0 sm:px-4 md:pb-24 lg:px-4">
+        <div className="relative overflow-visible">
+          <div className="relative aspect-[1536/550] overflow-hidden rounded-[22px]">
+            <Image
+              src="/maskvideo.svg"
+              alt="Miniature video artisan"
+              fill
+              className="object-cover"
+              sizes="100vw"
+              priority={false}
+            />
+            <div className="pointer-events-none absolute inset-0 rounded-[22px] bg-black/15" />
+          </div>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <button
+              type="button"
+              aria-label="Lire la video"
+              onClick={handleOpenModal}
+              className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-[2px] transition hover:bg-black/65 md:h-20 md:w-20"
+            >
+              <Play size={32} className="ml-1 md:size-9" fill="currentColor" />
+            </button>
+          </div>
+
+          <div className="relative -mt-6 ml-0 max-w-[700px] rounded-[22px] border-2 border-[#8B4A2A] bg-[#FAF8F5] p-6 shadow-[0_8px_24px_rgba(88,41,19,0.12)] md:absolute md:bottom-[-170px] md:left-0 md:mt-0 md:w-[62%] md:max-w-none md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="font-playfair text-3xl font-bold leading-tight text-[#582913] md:text-5xl">
+                Rencontre entre
+                <br />
+                l&apos;artisanat et l&apos;élégance
+              </h3>
+              <span className="mt-1 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#8B4A2A] text-white">
+                <ArrowUpRight size={28} />
+              </span>
+            </div>
+            <p className="mt-4 max-w-[620px] font-inter text-base font-medium leading-relaxed text-[#2D211D] md:text-lg">
+              L&apos;alliance parfaite entre l&apos;artisanat ancestral et l&apos;élégance
+              contemporaine. Nous façonnons des matières nobles pour créer des pièces
+              uniques au design épuré.
+            </p>
+            <button
+              type="button"
+              className="mt-5 inline-flex items-center gap-2 font-inter text-2xl font-medium text-[#2D211D] hover:text-[#8B4A2A]"
+            >
+              voir Plus <ArrowUpRight size={25} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-8"
+          onClick={handleCloseModal}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Video player"
+        >
+          <div
+            className="relative w-full max-w-6xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={handleCloseModal}
+              className="absolute -right-2 -top-12 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#582913] shadow-md transition hover:bg-[#FAF8F5]"
+              aria-label="Fermer la video"
+            >
+              <X size={20} />
+            </button>
+            <video
+              ref={modalVideoRef}
+              className="h-auto w-full rounded-2xl bg-black"
+              controls
+              playsInline
+              poster="/maskvideo.svg"
+              preload="metadata"
+            >
+              <source src="/v1F.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}

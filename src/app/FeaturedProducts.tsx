@@ -17,7 +17,7 @@ export function FeaturedProducts() {
   return (
     <>
       <section id="featured-products" className="bg-tigmi-sand py-20">
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
+        <div className="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-4">
           {/* Section Header */}
           <div className="text-center mb-16">
             <p className="text-tigmi-gold font-garamond text-lg tracking-widest mb-2">

@@ -57,9 +57,10 @@ export default function RootLayout({
         className="min-h-screen flex flex-col bg-tigmi-sand"
         style={{
           backgroundColor: '#FAF8F5',
-          backgroundImage: 'url(/pattern.png)',
+          backgroundImage:
+            'linear-gradient(rgba(250, 248, 245, 0.42), rgba(250, 248, 245, 0.42)), url(/pattern.png)',
           backgroundRepeat: 'repeat',
-          backgroundSize: '1500px 800px',
+          backgroundSize: '1000px 550px',
         }}
       >
         <LayoutClient>{children}</LayoutClient>

@@ -1,0 +1,126 @@
+import Image from 'next/image'
+import { Play } from 'lucide-react'
+
+const IG_URL = 'https://instagram.com/TIGMI_space'
+
+/** Fixed side tiles 323px wide; stack column grows to fill row (aligns with section width). */
+const IG_FIXED_TILE_SIZES = '(min-width: 768px) 323px, 100vw'
+const IG_STACK_IMAGE_SIZES = '(min-width: 768px) min(50vw, 900px), 100vw'
+
+const igFixedTileClass =
+  'md:h-[596px] md:w-[323px] md:min-h-0 md:max-w-none md:shrink-0'
+
+const igStackColumnClass =
+  'w-full md:h-[596px] md:min-h-0 md:min-w-0 md:flex-1 md:max-w-none'
+
+export function InstagramSection() {
+  return (
+    <section id="instagram" className="bg-transparent py-20 md:py-24">
+      <div className="mx-auto max-w-[100rem] px-3 sm:px-4 lg:px-4">
+        <div className="mb-6 grid grid-cols-1 items-center gap-4 md:grid-cols-3">
+          <div className="flex items-center gap-3">
+            <Image src="/igavatar.svg" alt="TIGMI" width={80} height={80} className="rounded-full" />
+            <div>
+              <p className="font-inter text-xl font-semibold text-[#2D211D]">@TIGMI_space</p>
+              <p className="font-inter text-sm text-[#6A5448]">Live from the workshop - Rabat, Morocco</p>
+            </div>
+          </div>
+          <a
+            href={IG_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="justify-self-start rounded-full bg-black px-6 py-2 font-inter text-base font-medium text-white hover:opacity-90 md:justify-self-center"
+          >
+            S&apos;abonner
+          </a>
+          <div className="hidden md:block" />
+        </div>
+
+        {/* md+: three fixed 323×596 tiles + middle stack flexes to full remaining width */}
+        <div className="flex flex-col gap-4 md:w-full md:flex-row md:flex-nowrap md:gap-4">
+          <a
+            href={IG_URL}
+            target="_blank"
+            rel="noreferrer"
+            className={`group relative min-h-60 overflow-hidden rounded-2xl outline-none ring-offset-2 ring-offset-[#FAF8F5] focus-visible:ring-2 focus-visible:ring-[#2D211D]/40 ${igFixedTileClass}`}
+          >
+            <Image
+              src="/igreel.svg"
+              alt="Instagram reel TIGMI"
+              fill
+              className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
+              sizes={IG_FIXED_TILE_SIZES}
+              priority
+            />
+            <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/45 group-focus-within:bg-black/45" />
+            <div className="absolute right-3 top-3 rounded-full bg-black/45 p-2 text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <Play size={16} fill="currentColor" />
+            </div>
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <p className="font-inter text-xs tracking-wide text-[#ce733e] sm:text-sm">Instagram Reel</p>
+              <p className="font-cormorant-force font-bold mt-1.5 max-w-[14ch] text-2xl leading-tight text-white sm:text-3xl">
+                Regarder le Reel
+              </p>
+            </div>
+          </a>
+
+          <div className={`flex min-h-70 flex-col gap-4 ${igStackColumnClass}`}>
+            <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
+              <Image
+                src="/igimage.svg"
+                alt="Instagram post TIGMI"
+                fill
+                className="object-cover"
+                sizes={IG_STACK_IMAGE_SIZES}
+              />
+            </article>
+            <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
+              <Image
+                src="/website.png"
+                alt="Instagram post website TIGMI"
+                fill
+                className="object-cover"
+                sizes={IG_STACK_IMAGE_SIZES}
+              />
+            </article>
+          </div>
+
+          <article className={`relative min-h-70 overflow-hidden rounded-2xl ${igFixedTileClass}`}>
+            <Image
+              src="/prodig.svg"
+              alt="Instagram post TIGMI products"
+              fill
+              className="object-cover"
+              sizes={IG_FIXED_TILE_SIZES}
+            />
+          </article>
+
+          <a
+            href={IG_URL}
+            target="_blank"
+            rel="noreferrer"
+            className={`group relative min-h-70 block overflow-hidden rounded-2xl outline-none ring-offset-2 ring-offset-[#FAF8F5] focus-visible:ring-2 focus-visible:ring-[#2D211D]/40 ${igFixedTileClass}`}
+          >
+            <Image
+              src="/home2.svg"
+              alt="Instagram post artisan bowls"
+              fill
+              className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
+              sizes={IG_FIXED_TILE_SIZES}
+            />
+            <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/45 group-focus-within:bg-black/45" />
+            <div className="absolute right-3 top-3 rounded-full bg-black/45 p-2 text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <Play size={16} fill="currentColor" />
+            </div>
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+              <p className="font-inter text-xs tracking-wide text-[#ce733e]  sm:text-sm">Instagram Reel</p>
+              <p className="font-cormorant-force font-bold mt-1.5 max-w-[14ch] text-2xl leading-tight text-white sm:text-3xl">
+                Regarder le Reel
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}

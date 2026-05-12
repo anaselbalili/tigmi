@@ -9,6 +9,12 @@ import { create } from 'zustand'
 import type { Product, CartItem, CartStore } from '@/types'
 
 export const useCartStore = create<CartStore>((set, get) => {
+  const calculateTotals = (items: CartItem[]) => ({
+    totalItems: items.reduce((sum, item) => sum + item.quantity, 0),
+    totalMAD: items.reduce((sum, item) => sum + item.product.priceMAD * item.quantity, 0),
+    totalEUR: items.reduce((sum, item) => sum + item.product.priceEUR * item.quantity, 0),
+  })
+
   const loadFavorites = () => {
     if (typeof window === 'undefined') return []
 
@@ -29,48 +35,64 @@ export const useCartStore = create<CartStore>((set, get) => {
     items: [],
     favorites: [],
     isDrawerOpen: false,
+    totalItems: 0,
+    totalMAD: 0,
+    totalEUR: 0,
 
     addItem: (product, note) => {
       set((state) => {
         const existingItem = state.items.find((item) => item.product.id === product.id)
 
         if (existingItem) {
+          const nextItems = state.items.map((item) =>
+            item.product.id === product.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
+          )
           return {
-            items: state.items.map((item) =>
-              item.product.id === product.id
-                ? { ...item, quantity: item.quantity + 1 }
-                : item
-            ),
+            items: nextItems,
+            ...calculateTotals(nextItems),
           }
         }
 
+        const nextItems = [...state.items, { product, quantity: 1, note }]
         return {
-          items: [...state.items, { product, quantity: 1, note }],
+          items: nextItems,
+          ...calculateTotals(nextItems),
         }
       })
     },
 
     removeItem: (productId) => {
-      set((state) => ({
-        items: state.items.filter((item) => item.product.id !== productId),
-      }))
+      set((state) => {
+        const nextItems = state.items.filter((item) => item.product.id !== productId)
+        return {
+          items: nextItems,
+          ...calculateTotals(nextItems),
+        }
+      })
     },
 
     updateQuantity: (productId, quantity) => {
-      set((state) => ({
-        items:
+      set((state) => {
+        const nextItems =
           quantity <= 0
             ? state.items.filter((item) => item.product.id !== productId)
             : state.items.map((item) =>
                 item.product.id === productId
                   ? { ...item, quantity }
                   : item
-              ),
-      }))
+              )
+
+        return {
+          items: nextItems,
+          ...calculateTotals(nextItems),
+        }
+      })
     },
 
     clearCart: () => {
-      set({ items: [] })
+      set({ items: [], ...calculateTotals([]) })
     },
 
     openDrawer: () => {
@@ -105,17 +127,5 @@ export const useCartStore = create<CartStore>((set, get) => {
     },
 
     isFavorite: (productId) => get().favorites.includes(productId),
-
-    get totalItems() {
-      return get().items.reduce((sum, item) => sum + item.quantity, 0)
-    },
-
-    get totalMAD() {
-      return get().items.reduce((sum, item) => sum + item.product.priceMAD * item.quantity, 0)
-    },
-
-    get totalEUR() {
-      return get().items.reduce((sum, item) => sum + item.product.priceEUR * item.quantity, 0)
-    },
   }
 })

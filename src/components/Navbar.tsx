@@ -6,18 +6,18 @@
 'use client'
 
 import React, { useState } from 'react'
-import { ShoppingCart, Heart, Menu, X } from 'lucide-react'
+import { ShoppingCart, UserRound, Menu, X } from 'lucide-react'
 import { useCartStore } from '@/lib/cartStore'
 import Image from 'next/image'
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const totalItems = useCartStore((state) => state.totalItems)
-  const favoriteCount = useCartStore((state) => state.favorites.length)
+  const isDrawerOpen = useCartStore((state) => state.isDrawerOpen)
   const openDrawer = useCartStore((state) => state.openDrawer)
 
   const navLinks = [
-    { label: 'Boutique', href: '#featured-products' },
+    { label: 'Boutique', href: '/product-pages' },
     { label: 'Favoris', href: '#favorites' },
     { label: 'Notre histoire', href: '#our-story' },
     { label: 'Contact', href: '#contact' },
@@ -33,7 +33,7 @@ export function Navbar() {
     <nav
       className="sticky top-0 z-30 border-b border-tigmi-border/40 bg-[#F4F2ED] text-tigmi-dark shadow-sm"
     >
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
+      <div className="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-4">
         <div className="flex items-center justify-between gap-4 py-4 sm:py-5 min-h-18">
           <div className="flex items-center justify-between gap-20">
           {/* Logo */}
@@ -59,18 +59,37 @@ export function Navbar() {
           
 
             <button
+              type="button"
               onClick={openDrawer}
-              className="relative text-tigmi-dark hover:text-tigmi-terracotta transition-colors"
-              aria-label="Open cart"
+              className="relative rounded-md p-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+              aria-label="Panier"
+              aria-expanded={isDrawerOpen}
             >
-               <Image src="/bag.svg" alt="Bag" color='black' width={30} height={24} />
+              <ShoppingCart
+                size={26}
+                strokeWidth={2}
+                className={`transition-colors duration-300 ${
+                  isDrawerOpen
+                    ? 'text-[#944C22]'
+                    : 'text-black hover:text-[#944C22]'
+                }`}
+              />
               {totalItems > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                  {totalItems}
+                <span
+                  className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 font-inter text-[10px] font-bold leading-none text-white"
+                  aria-hidden
+                >
+                  {totalItems > 99 ? '99+' : totalItems}
                 </span>
               )}
             </button>
-              <Image src="/auth.svg" alt="Bag" color='black' width={24} height={24} />
+            <button
+              type="button"
+              className="rounded-md p-1 text-black transition-colors duration-300 hover:text-[#944C22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+              aria-label="Connexion"
+            >
+              <UserRound size={24} strokeWidth={2} />
+            </button>
 
 
 

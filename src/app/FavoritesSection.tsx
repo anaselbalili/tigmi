@@ -1,18 +1,25 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useCartStore } from '@/lib/cartStore'
 import { ProductCard } from '@/components/ProductCard'
 import { PRODUCTS } from '@/lib/data'
+import { HERITAGE_ITEMS } from '@/lib/heritageProducts'
 
 export function FavoritesSection() {
   const favorites = useCartStore((state) => state.favorites)
+  const [mounted, setMounted] = useState(false)
 
-  const favoriteProducts = PRODUCTS.filter((product) => favorites.includes(product.id))
+  useEffect(() => setMounted(true), [])
+
+  /** Until mounted, match SSR (empty favorites) so grid/subcopy don't hydrate-mismatch localStorage. */
+  const displayFavorites = mounted ? favorites : []
+  const allProducts = [...PRODUCTS, ...HERITAGE_ITEMS]
+  const favoriteProducts = allProducts.filter((product) => displayFavorites.includes(product.id))
 
   return (
     <section id="favorites" className="bg-white py-20">
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
+      <div className="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-4">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
             <p className="text-tigmi-gold font-garamond text-lg tracking-widest mb-2">Favorites</p>
@@ -20,7 +27,7 @@ export function FavoritesSection() {
               Your saved treasures
             </h2>
           </div>
-          {favorites.length > 0 && (
+          {displayFavorites.length > 0 && (
             <p className="text-tigmi-stone text-sm max-w-xl">
               These are the pieces you've saved to revisit. Tap the heart icon to remove items anytime.
             </p>

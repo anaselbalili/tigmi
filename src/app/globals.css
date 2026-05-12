@@ -3,8 +3,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --font-cormorant-garamond: var(--font-cormorant-garamond);
-  --font-inter: var(--font-inter);
 }
 
 @theme inline {
@@ -27,4 +25,8 @@ body {
   background: #FAF8F5;
   color: var(--foreground);
   font-family: var(--font-inter);
+}
+
+.font-cormorant-force {
+  font-family: var(--font-cormorant-garamond), 'Cormorant Garamond', ui-serif, Georgia, serif !important;
 }

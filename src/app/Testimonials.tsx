@@ -32,7 +32,7 @@ const testimonials: Testimonial[] = [
 export function Testimonials() {
   return (
     <section className="bg-tigmi-sand py-20">
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-6">
+      <div className="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-garamond text-4xl md:text-5xl font-bold text-tigmi-dark">
