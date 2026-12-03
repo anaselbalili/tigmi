@@ -5,7 +5,6 @@ import { ArtisantSection } from './ArtisantSection'
 import { CategoriesSection } from './CategoriesSection'
 import { HeritageCollectionSection } from './HeritageCollectionSection'
 import { ExperienceTigmiSection } from './ExperienceTigmiSection'
-import { FavoritesSection } from './FavoritesSection'
 import { InstagramSection } from './InstagramSection'
 import { Footer } from './Footer'
 

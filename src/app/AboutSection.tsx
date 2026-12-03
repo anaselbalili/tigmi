@@ -17,7 +17,7 @@ const cormorant = Cormorant_Garamond({
 const featureCards = [
   {
     iconSrc: '/prop1.svg',
-    title: 'Handmade Planning',
+    title: 'Sélection Raffinée',
     text: 'Sélection rigoureuse de matériaux nobles comme le bois, le cuir et le zellige',
   },
   {
@@ -95,7 +95,7 @@ export function AboutSection() {
           {/* Center — about.svg as authored (377×577), no frame/border */}
           <ScaleFade className="flex justify-center lg:col-span-4">
             <Image
-              src="/about.svg"
+              src="/about.webp"
               width={377}
               height={577}
               alt="TIGMI — artisanat et design"

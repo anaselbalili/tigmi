@@ -5,7 +5,7 @@
 
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { X, CheckCircle } from 'lucide-react'
 import type { Product, OrderFormData, CartItem } from '@/types'
 import { Button } from './Button'
@@ -20,15 +20,23 @@ interface OrderModalProps {
   initialSpecialRequests?: string
 }
 
-export function OrderModal({
-  isOpen,
+/**
+ * The form is mounted only while the modal is open, so every opening starts
+ * from fresh state (including the latest initialSpecialRequests).
+ */
+export function OrderModal({ isOpen, ...props }: OrderModalProps) {
+  if (!isOpen) return null
+  return <OrderModalContent {...props} />
+}
+
+function OrderModalContent({
   onClose,
   product,
   cartItems,
   onSuccess,
   className = '',
   initialSpecialRequests = '',
-}: OrderModalProps) {
+}: Omit<OrderModalProps, 'isOpen'>) {
   const [formData, setFormData] = useState<OrderFormData>({
     fullName: '',
     email: '',
@@ -40,13 +48,6 @@ export function OrderModal({
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!isOpen) return
-    setFormData((prev) => ({ ...prev, specialRequests: initialSpecialRequests }))
-  }, [initialSpecialRequests, isOpen])
-
-  if (!isOpen) return null
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -82,18 +83,8 @@ export function OrderModal({
 
       setIsSubmitted(true)
       onSuccess?.()
-      setTimeout(() => {
-        onClose()
-        setIsSubmitted(false)
-        setFormData({
-          fullName: '',
-          email: '',
-          whatsapp: '',
-          city: '',
-          country: '',
-          specialRequests: '',
-        })
-      }, 2000)
+      // Closing unmounts the form, which resets its state.
+      setTimeout(onClose, 2000)
     } catch (err) {
       setError((err as Error).message || 'Unable to submit order, please try again.')
     } finally {
@@ -109,8 +100,6 @@ export function OrderModal({
     ? product.priceEUR
     : cartItems?.reduce((sum, item) => sum + item.product.priceEUR * item.quantity, 0) || 0
 
-  const itemCount = product ? 1 : cartItems?.reduce((sum, item) => sum + item.quantity, 0) || 0
-  const title = product ? product.name : `Cart Order (${itemCount} items)`
 
   return (
     <>
@@ -147,7 +136,7 @@ export function OrderModal({
                 Shukran!
               </h3>
               <p className="text-tigmi-stone mb-4">
-                We'll contact you within 24 hours to confirm your order
+                We&apos;ll contact you within 24 hours to confirm your order
               </p>
               <p className="text-sm text-tigmi-stone">
                 Order details have been sent to {formData.email}

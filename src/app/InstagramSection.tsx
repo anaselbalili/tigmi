@@ -25,7 +25,7 @@ export function InstagramSection() {
               <Image src="/igavatar.svg" alt="TIGMI" width={80} height={80} className="rounded-full" />
               <div>
                 <p className="font-inter text-xl font-semibold text-[#2D211D]">@TIGMI_space</p>
-                <p className="font-inter text-sm text-[#6A5448]">Live from the workshop - Rabat, Morocco</p>
+                <p className="font-inter text-sm text-[#6A5448]">En direct de l&apos;atelier · Rabat, Maroc</p>
               </div>
             </div>
             <a
@@ -48,8 +48,8 @@ export function InstagramSection() {
               className={`group relative min-h-60 overflow-hidden rounded-2xl outline-none ring-offset-2 ring-offset-[#FAF8F5] focus-visible:ring-2 focus-visible:ring-[#2D211D]/40 ${igFixedTileClass}`}
             >
               <Image
-                src="/igreel.svg"
-                alt="Instagram reel TIGMI"
+                src="/igreel.webp"
+                alt="Reel Instagram TIGMI"
                 fill
                 className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
                 sizes={IG_FIXED_TILE_SIZES}
@@ -70,8 +70,8 @@ export function InstagramSection() {
             <div className={`flex min-h-70 flex-col gap-4 ${igStackColumnClass}`}>
               <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
                 <Image
-                  src="/igimage.svg"
-                  alt="Instagram post TIGMI"
+                  src="/igimage.webp"
+                  alt="Publication Instagram TIGMI"
                   fill
                   className="object-cover"
                   sizes={IG_STACK_IMAGE_SIZES}
@@ -80,7 +80,7 @@ export function InstagramSection() {
               <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
                 <Image
                   src="/website.png"
-                  alt="Instagram post website TIGMI"
+                  alt="Publication Instagram : le site TIGMI"
                   fill
                   className="object-cover"
                   sizes={IG_STACK_IMAGE_SIZES}
@@ -90,8 +90,8 @@ export function InstagramSection() {
 
             <article className={`relative min-h-70 overflow-hidden rounded-2xl ${igFixedTileClass}`}>
               <Image
-                src="/prodig.svg"
-                alt="Instagram post TIGMI products"
+                src="/prodig.webp"
+                alt="Publication Instagram : produits TIGMI"
                 fill
                 className="object-cover"
                 sizes={IG_FIXED_TILE_SIZES}
@@ -105,8 +105,8 @@ export function InstagramSection() {
               className={`group relative min-h-70 block overflow-hidden rounded-2xl outline-none ring-offset-2 ring-offset-[#FAF8F5] focus-visible:ring-2 focus-visible:ring-[#2D211D]/40 ${igFixedTileClass}`}
             >
               <Image
-                src="/home2.svg"
-                alt="Instagram post artisan bowls"
+                src="/home2.webp"
+                alt="Publication Instagram : poufs artisanaux"
                 fill
                 className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
                 sizes={IG_FIXED_TILE_SIZES}

@@ -1,19 +1,17 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { useCartStore } from '@/lib/cartStore'
 import { ProductCard } from '@/components/ProductCard'
 import { PRODUCTS } from '@/lib/data'
 import { HERITAGE_ITEMS } from '@/lib/heritageProducts'
 
 export function FavoritesSection() {
-  const favorites = useCartStore((state) => state.favorites)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
-
-  /** Until mounted, match SSR (empty favorites) so grid/subcopy don't hydrate-mismatch localStorage. */
-  const displayFavorites = mounted ? favorites : []
+  /**
+   * The store starts with no favorites on both server and client; LayoutClient
+   * loads them from localStorage in an effect after hydration, so no mismatch.
+   */
+  const displayFavorites = useCartStore((state) => state.favorites)
   const allProducts = [...PRODUCTS, ...HERITAGE_ITEMS]
   const favoriteProducts = allProducts.filter((product) => displayFavorites.includes(product.id))
 
@@ -29,7 +27,7 @@ export function FavoritesSection() {
           </div>
           {displayFavorites.length > 0 && (
             <p className="text-tigmi-stone text-sm max-w-xl">
-              These are the pieces you've saved to revisit. Tap the heart icon to remove items anytime.
+              These are the pieces you&apos;ve saved to revisit. Tap the heart icon to remove items anytime.
             </p>
           )}
         </div>

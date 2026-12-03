@@ -28,7 +28,7 @@ const prata = Prata({
 const playfairDisplay = Playfair_Display({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-playfair-display',
-  weight: ['700'],
+  weight: ['400', '500', '700'],
 })
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function RootLayout({
         style={{
           backgroundColor: '#FAF8F5',
           backgroundImage:
-            'linear-gradient(rgba(250, 248, 245, 0.42), rgba(250, 248, 245, 0.42)), url(/pattern.png)',
+            'linear-gradient(rgba(250, 248, 245, 0.42), rgba(250, 248, 245, 0.42)), url(/pattern.webp)',
           backgroundRepeat: 'repeat',
           backgroundSize: '1000px 550px',
         }}

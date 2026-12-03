@@ -19,8 +19,8 @@ export function Footer() {
       className="bg-[#231812] text-white"
     >
       <div className="mx-auto max-w-[100rem] px-3 py-12 sm:px-4 sm:py-14 lg:px-4 lg:py-16">
-        <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-9 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 lg:col-span-4">
             <Image src="/tigmiwhite.svg" alt="TIGMI" width={122} height={76} className="h-[76px] w-auto" />
             <p className="mt-3 max-w-[39ch] font-inter text-[clamp(13px,0.83vw,16px)] leading-[1.55] text-white/95">
               Découvrez l&apos;élégance de l&apos;artisanat marocain. Des pièces d&apos;exception façonnées à la main pour sublimer votre quotidien.
@@ -51,7 +51,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <h3 className="font-garamond text-[clamp(18px,1.08vw,22px)] font-semibold text-[#D9773E]">
               Rejoignez l&apos;univers
             </h3>
@@ -60,7 +60,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <h3 className="font-garamond text-[clamp(18px,1.08vw,22px)] font-semibold text-[#D9773E]">
               l&apos;Univers TIGMI
             </h3>

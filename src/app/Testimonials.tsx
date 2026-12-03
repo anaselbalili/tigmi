@@ -48,7 +48,7 @@ export function Testimonials() {
               className="bg-white border-2 border-tigmi-border rounded-xl p-8"
             >
               {/* Quote Mark */}
-              <div className="text-4xl text-tigmi-gold mb-4">"</div>
+              <div className="text-4xl text-tigmi-gold mb-4">&ldquo;</div>
 
               {/* Testimonial Text */}
               <p className="font-garamond text-tigmi-dark italic mb-6 leading-relaxed">

@@ -5,9 +5,9 @@
  * Full-width hero with headline, subtitle, CTA buttons, and decorative pattern
  */
 
-import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { FadeUp, FadeUpHero } from '@/components/Reveal'
 
 export function HeroSection() {
@@ -45,51 +45,47 @@ export function HeroSection() {
 
             {/* CTA Button */}
             <FadeUpHero delay={0.21} className="pt-4">
-              <button
-                onClick={() => (window.location.hash = '#featured-products')}
-                className="inline-flex items-center gap-4 rounded-full px-8 py-3 font-garamond text-lg text-white transition-all hover:shadow-lg"
-                style={{ backgroundColor: '#944C22' }}
+              <Link
+                href="/product-pages"
+                className="group inline-flex items-center gap-4 rounded-full bg-[#944C22] py-3 pl-8 pr-3 font-garamond text-lg text-white transition-all hover:shadow-lg hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] focus-visible:ring-offset-2"
               >
                 Découvrez notre collection
-                <div className="flex items-center justify-center rounded-full bg-white p-2">
-                  <ArrowRight size={20} color="#944C22" />
-                </div>
-              </button>
+                <span className="flex items-center justify-center rounded-full bg-white p-2 transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight size={20} color="#944C22" aria-hidden />
+                </span>
+              </Link>
             </FadeUpHero>
             <FadeUpHero delay={0.28}>
-              <div className="flex max-w-[706px] items-center gap-5 rounded-[20px] border border-[#944C22] bg-white p-6">
-  
-  {/* Left image */}
-  <div className="flex-shrink-0 w-[290px] h-[153px] rounded-[14px] overflow-hidden">
-    <Image src="/homereview.svg" width={290} height={153} alt="Moroccan room" className="w-full h-full object-cover" />
-  </div>
+              <a
+                href="#experience-tigmi"
+                className="flex max-w-[706px] flex-col gap-5 rounded-[20px] border border-[#944C22] bg-white p-4 transition-shadow hover:shadow-lg sm:flex-row sm:items-center sm:p-6"
+              >
+                <div className="relative h-[153px] w-full shrink-0 overflow-hidden rounded-[14px] sm:w-[290px]">
+                  <Image
+                    src="/homereview.webp"
+                    fill
+                    sizes="(min-width: 640px) 290px, 90vw"
+                    alt="Poufs en cuir marocains alignés dans une ruelle"
+                    className="object-cover"
+                  />
+                </div>
 
-  {/* Right content */}
-  <div className="flex-1">
-    {/* Avatar group */}
-    <div className="flex items-center gap-2 mb-3">
-      <div className="flex items-center">
-        <Image src="/avatar.svg" width={44} height={44} alt="" className="w-11 h-11 rounded-full border-2 border-white object-cover z-[3]" />
-        <Image src="/avatar2.svg" width={44} height={44} alt="" className="w-11 h-11 rounded-full border-2 border-white object-cover -ml-2.5 z-[2]" />
-        <Image src="/avatar3.svg" width={44} height={44} alt="" className="w-11 h-11 rounded-full border-2 border-white object-cover -ml-2.5 z-[1]" />
-      </div>
-      {/* Plus button */}
-      <Image src="/plusreview.svg" width={43} height={43} alt="Plus" />
-    </div>
-
-    {/* Title */}
-    <p className="font-['Playfair_Display'] text-2xl font-bold text-[#8B4A2A] mb-1.5">
-      Nos clients satisfaits
-    </p>
-
-    {/* Rating */}
-    <div className="flex items-center gap-1.5">
-      <span className="text-amber-400 text-lg">★</span>
-      <span className="text-base font-semibold text-[#484646]">4,5 (12K+ Review)</span>
-    </div>
-  </div>
-
-              </div>
+                <div className="flex-1">
+                  <div className="mb-3 flex items-center gap-2">
+                    <div className="flex items-center">
+                      <Image src="/avatar.webp" width={44} height={44} alt="" className="z-[3] h-11 w-11 rounded-full border-2 border-white object-cover" />
+                      <Image src="/avatar2.webp" width={44} height={44} alt="" className="z-[2] -ml-2.5 h-11 w-11 rounded-full border-2 border-white object-cover" />
+                      <Image src="/avatar3.webp" width={44} height={44} alt="" className="z-[1] -ml-2.5 h-11 w-11 rounded-full border-2 border-white object-cover" />
+                    </div>
+                    <Image src="/plusreview.svg" width={43} height={43} alt="" aria-hidden />
+                  </div>
+                  <p className="mb-1.5 font-playfair text-2xl font-bold text-[#8B4A2A]">Nos clients satisfaits</p>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-lg text-amber-400" aria-hidden>★</span>
+                    <span className="text-base font-semibold text-[#484646]">4,5 (12K+ avis)</span>
+                  </div>
+                </div>
+              </a>
             </FadeUpHero>
           </div>
 
@@ -99,7 +95,7 @@ export function HeroSection() {
               <div className="absolute bottom-3 left-4 right-0 top-3 z-0">
                 <div className="relative h-full w-full min-h-0 overflow-hidden rounded-t-[999px] rounded-b-3xl">
                   <Image
-                    src="/home2.svg"
+                    src="/home2.webp"
                     alt="Poufs et artisanat marocain"
                     fill
                     sizes="423px"
@@ -120,12 +116,12 @@ export function HeroSection() {
           </FadeUpHero>
         </div>
       </div>
-      <FadeUp className="mt-10 flex items-center justify-center bg-[#944C22] px-4 py-8">
-        <div className="flex flex-wrap items-center justify-center gap-10 text-center font-playfair text-2xl font-bold text-white">
+      <FadeUp className="mt-10 flex items-center justify-center bg-[#944C22] px-4 py-6 sm:py-8">
+        <div className="flex flex-col items-center justify-center gap-3 text-center font-playfair text-lg font-bold text-white sm:flex-row sm:flex-wrap sm:gap-10 sm:text-2xl">
           <span>Créations artisanales élégantes</span>
-          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden />
+          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden className="hidden sm:block" />
           <span>Créations faites main</span>
-          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden />
+          <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden className="hidden sm:block" />
           <span>Chefs-d&apos;oeuvre créatifs</span>
         </div>
       </FadeUp>

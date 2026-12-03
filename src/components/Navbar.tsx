@@ -9,6 +9,7 @@ import React, { useState } from 'react'
 import { ShoppingCart, UserRound, Menu, X } from 'lucide-react'
 import { useCartStore } from '@/lib/cartStore'
 import Image from 'next/image'
+import Link from 'next/link'
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -37,9 +38,9 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-4 py-4 sm:py-5 min-h-18">
           <div className="flex items-center justify-between gap-20">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <Image src="/logo.svg" alt="TIGMI Logo" width={74} height={61} />
-          </div>
+          <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20">
+            <Image src="/logo.svg" alt="TIGMI — accueil" width={74} height={61} priority />
+          </Link>
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex gap-8">

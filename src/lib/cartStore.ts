@@ -6,7 +6,7 @@
 'use client'
 
 import { create } from 'zustand'
-import type { Product, CartItem, CartStore } from '@/types'
+import type { CartItem, CartStore } from '@/types'
 
 export const useCartStore = create<CartStore>((set, get) => {
   const calculateTotals = (items: CartItem[]) => ({

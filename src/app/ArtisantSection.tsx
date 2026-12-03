@@ -50,8 +50,8 @@ export function ArtisantSection() {
           <FadeUp>
           <div className="relative aspect-[1536/550] overflow-hidden rounded-[22px]">
             <Image
-              src="/maskvideo.svg"
-              alt="Miniature video artisan"
+              src="/maskvideo.webp"
+              alt="Artisan maroquinier au travail dans son atelier"
               fill
               className="object-cover"
               sizes="100vw"
@@ -94,7 +94,7 @@ export function ArtisantSection() {
               type="button"
               className="mt-5 inline-flex items-center justify-center gap-2 self-center font-inter text-2xl font-medium leading-none text-[#582913] hover:text-[#8B4A2A]"
             >
-              <span>voir Plus</span>
+              <span>Voir plus</span>
               <ArrowRight size={25} className="relative top-px" />
             </button>
           </div>
@@ -127,7 +127,7 @@ export function ArtisantSection() {
               className="h-auto w-full rounded-2xl bg-black"
               controls
               playsInline
-              poster="/maskvideo.svg"
+              poster="/maskvideo.webp"
               preload="metadata"
             >
               <source src="/v1F.mp4" type="video/mp4" />

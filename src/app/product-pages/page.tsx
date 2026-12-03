@@ -13,28 +13,28 @@ const featuredCollections = [
     key: 'chaise',
     name: "L'Assise Majestueuse",
     desc: 'Tabouret en cuir gravé et bois de noyer noble.',
-    image: '/mobiler.svg',
+    image: '/mobiler.webp',
     accent: '#9D1A2A',
   },
   {
     key: 'gueridon',
     name: 'Guéridon Azur',
     desc: 'Table d’appoint en zellige et laiton brossé.',
-    image: '/decoration.svg',
+    image: '/decoration.webp',
     accent: '#D28C64',
   },
   {
     key: 'lanterne',
     name: 'Lanterne Éclat Aura',
     desc: 'Cuivre ciselé pour une ambiance tamisée.',
-    image: '/luminaire.svg',
+    image: '/luminaire.webp',
     accent: '#D28C64',
   },
   {
     key: 'besace',
     name: 'Besace Héritage',
     desc: 'Maroquinerie fine en cuir végétal brun profond.',
-    image: '/maroquinerie.svg',
+    image: '/maroquinerie.webp',
     accent: '#D28C64',
   },
 ]
@@ -49,28 +49,28 @@ const collectionProducts: Record<
   }[]
 > = {
   chaise: [
-    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise1.svg', detailId: 'heritage-1' },
-    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise2.svg', detailId: 'heritage-1' },
-    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise3.svg', detailId: 'heritage-1' },
-    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise4.svg', detailId: 'heritage-1' },
+    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise1.webp', detailId: 'heritage-1' },
+    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise2.webp', detailId: 'heritage-1' },
+    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise3.webp', detailId: 'heritage-1' },
+    { title: "L'Assise Majestueuse", price: 1800, image: '/chaise4.webp', detailId: 'heritage-1' },
   ],
   lanterne: [
-    { title: 'Lanterne Éclat Aura', price: 980, image: '/product2.svg', detailId: 'heritage-2' },
-    { title: 'Lanterne Éclat Aura', price: 980, image: '/luminaire.svg', detailId: 'heritage-2' },
-    { title: 'Lanterne Éclat Aura', price: 980, image: '/product2.svg', detailId: 'heritage-2' },
-    { title: 'Lanterne Éclat Aura', price: 980, image: '/luminaire.svg', detailId: 'heritage-2' },
+    { title: 'Lanterne Éclat Aura', price: 980, image: '/product2.webp', detailId: 'heritage-2' },
+    { title: 'Lanterne Éclat Aura', price: 980, image: '/luminaire.webp', detailId: 'heritage-2' },
+    { title: 'Lanterne Éclat Aura', price: 980, image: '/product2.webp', detailId: 'heritage-2' },
+    { title: 'Lanterne Éclat Aura', price: 980, image: '/luminaire.webp', detailId: 'heritage-2' },
   ],
   besace: [
-    { title: 'Besace Héritage', price: 890, image: '/product3.svg', detailId: 'heritage-3' },
-    { title: 'Besace Héritage', price: 890, image: '/maroquinerie.svg', detailId: 'heritage-3' },
-    { title: 'Besace Héritage', price: 890, image: '/product3.svg', detailId: 'heritage-3' },
-    { title: 'Besace Héritage', price: 890, image: '/maroquinerie.svg', detailId: 'heritage-3' },
+    { title: 'Besace Héritage', price: 890, image: '/product3.webp', detailId: 'heritage-3' },
+    { title: 'Besace Héritage', price: 890, image: '/maroquinerie.webp', detailId: 'heritage-3' },
+    { title: 'Besace Héritage', price: 890, image: '/product3.webp', detailId: 'heritage-3' },
+    { title: 'Besace Héritage', price: 890, image: '/maroquinerie.webp', detailId: 'heritage-3' },
   ],
   gueridon: [
-    { title: 'Guéridon Azur', price: 1290, image: '/product4.svg', detailId: 'heritage-4' },
-    { title: 'Guéridon Azur', price: 1290, image: '/decoration.svg', detailId: 'heritage-4' },
-    { title: 'Guéridon Azur', price: 1290, image: '/product4.svg', detailId: 'heritage-4' },
-    { title: 'Guéridon Azur', price: 1290, image: '/decoration.svg', detailId: 'heritage-4' },
+    { title: 'Guéridon Azur', price: 1290, image: '/product4.webp', detailId: 'heritage-4' },
+    { title: 'Guéridon Azur', price: 1290, image: '/decoration.webp', detailId: 'heritage-4' },
+    { title: 'Guéridon Azur', price: 1290, image: '/product4.webp', detailId: 'heritage-4' },
+    { title: 'Guéridon Azur', price: 1290, image: '/decoration.webp', detailId: 'heritage-4' },
   ],
 }
 
@@ -89,14 +89,14 @@ export default function ProductPages() {
         style={{
           backgroundColor: '#FAF8F5',
           backgroundImage:
-            'linear-gradient(rgba(250, 248, 245, 0.42), rgba(250, 248, 245, 0.42)), url(/pattern.png)',
+            'linear-gradient(rgba(250, 248, 245, 0.42), rgba(250, 248, 245, 0.42)), url(/pattern.webp)',
           backgroundRepeat: 'repeat',
           backgroundSize: '1000px 550px',
         }}
       >
         <div className="relative h-[300px] w-full overflow-hidden sm:h-[226px]">
           <Image
-            src="/prodpage.jpg"
+            src="/prodpage.webp"
             alt="Nos collections"
             fill
             className="object-cover object-[center_39%]"
