@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Boutique — Nos collections',
   description:
     "Mobilier, décoration, luminaires et maroquinerie façonnés à la main par les artisans TIGMI.",
+  alternates: { canonical: '/boutique' },
 }
 
 export default async function BoutiquePage({
@@ -48,7 +49,7 @@ export default async function BoutiquePage({
 
         {/* Collections: each arch card filters the grid below. */}
         <nav aria-label="Collections" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 xl:gap-5">
-          {CATEGORIES.map((category) => {
+          {CATEGORIES.map((category, index) => {
             const isActive = category.id === active
             const count = PRODUCTS.filter((p) => p.category === category.id).length
             return (
@@ -68,6 +69,8 @@ export default async function BoutiquePage({
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(min-width: 640px) 25vw, 50vw"
+                    // Visible as soon as the page opens: load now, the first row with high priority.
+                    {...(index < 2 ? { priority: true } : { loading: 'eager' as const })}
                   />
                 </div>
                 <div className="mt-3 flex items-baseline justify-between gap-2 px-1">

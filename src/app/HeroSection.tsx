@@ -74,6 +74,7 @@ export function HeroSection() {
                     fill
                     sizes="(min-width: 1280px) 290px, (min-width: 1024px) 220px, (min-width: 768px) 40vw, 90vw"
                     alt="Poufs en cuir marocains alignés dans une ruelle"
+                    priority
                     className="object-cover"
                   />
                 </div>

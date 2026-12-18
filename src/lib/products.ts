@@ -209,5 +209,7 @@ export function getSimilarProducts(product: Product, limit = 4): Product[] {
 }
 
 export function formatMAD(value: number): string {
-  return `${value.toLocaleString('fr-FR')} Dh`
+  // fr-FR groups thousands with a narrow space that nearly vanishes in small bold text: use a regular
+  // non-breaking space instead, and keep "Dh" on the same line.
+  return `${value.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, '\u00a0')}\u00a0Dh`
 }

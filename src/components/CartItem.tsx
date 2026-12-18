@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Minus, Plus, X } from 'lucide-react'
 import type { CartItem as CartItemType } from '@/types'
-import { useCartStore } from '@/lib/cartStore'
+import { MAX_QUANTITY, useCartStore } from '@/lib/cartStore'
 import { formatMAD } from '@/lib/products'
 
 /** One cart line: photo, name, colour, quantity stepper, line total. */
@@ -15,7 +15,7 @@ export function CartItem({ item, onNavigate }: { item: CartItemType; onNavigate?
   const href = `/produits/${product.id}`
 
   return (
-    <div className="flex gap-4 border-b border-tigmi-border py-4 last:border-0">
+    <div className="cart-line flex gap-3 border-b border-tigmi-border py-4 sm:gap-4">
       <Link
         href={href}
         onClick={onNavigate}
@@ -36,22 +36,23 @@ export function CartItem({ item, onNavigate }: { item: CartItemType; onNavigate?
           {item.color ? `Couleur : ${item.color}` : `${product.artisan}, ${product.region}`}
         </p>
 
-        <div className="mt-2 flex w-fit items-center gap-2 rounded-full bg-tigmi-sand px-2 py-1">
+        <div className="mt-2 flex w-fit items-center rounded-full bg-tigmi-sand">
           <button
             type="button"
             onClick={() => updateQuantity(item.lineId, item.quantity - 1)}
-            className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-tigmi-stone transition hover:text-tigmi-terracotta active:scale-90"
             aria-label={`Retirer un ${product.name}`}
           >
             <Minus size={15} />
           </button>
-          <span className="min-w-[20px] text-center text-sm font-semibold text-tigmi-dark" aria-live="polite">
+          <span className="min-w-[20px] text-center text-sm font-semibold tabular-nums text-tigmi-dark" aria-live="polite">
             {item.quantity}
           </span>
           <button
             type="button"
             onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
-            className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+            disabled={item.quantity >= MAX_QUANTITY}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-tigmi-stone transition hover:text-tigmi-terracotta active:scale-90 disabled:opacity-30"
             aria-label={`Ajouter un ${product.name}`}
           >
             <Plus size={15} />
@@ -63,12 +64,12 @@ export function CartItem({ item, onNavigate }: { item: CartItemType; onNavigate?
         <button
           type="button"
           onClick={() => removeItem(item.lineId)}
-          className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+          className="-m-2 flex h-9 w-9 items-center justify-center rounded-full text-tigmi-stone transition hover:bg-tigmi-sand hover:text-tigmi-terracotta"
           aria-label={`Supprimer ${product.name} du panier`}
         >
           <X size={18} />
         </button>
-        <p className="whitespace-nowrap text-sm font-semibold text-tigmi-dark">
+        <p className="whitespace-nowrap text-sm font-semibold tabular-nums text-tigmi-dark">
           {formatMAD(product.priceMAD * item.quantity)}
         </p>
       </div>

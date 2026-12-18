@@ -52,7 +52,8 @@ type CartStore = {
   clearCart: () => void
   openDrawer: () => void
   closeDrawer: () => void
-  hydrateFavorites: () => void
+  /** Load cart and favourites from localStorage (client only, after first render). */
+  hydrate: () => void
   toggleFavorite: (productId: string) => void
   removeFavorite: (productId: string) => void
   isFavorite: (productId: string) => boolean

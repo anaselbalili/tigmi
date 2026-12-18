@@ -37,7 +37,7 @@ export function CartView() {
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[#E6B79C] bg-white/90 px-6 py-2 lg:col-span-2">
+            <div className="cart-lines rounded-2xl border border-[#E6B79C] bg-white/90 px-4 py-2 sm:px-6 lg:col-span-2">
               {items.map((item) => (
                 <CartItem key={item.lineId} item={item} />
               ))}

@@ -4,6 +4,8 @@
  */
 export const SITE = {
   name: 'TIGMI',
+  /** Public address of the site (set NEXT_PUBLIC_SITE_URL in production, e.g. https://tigmi.ma). */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   instagram: { handle: '@TIGMI_space', url: 'https://instagram.com/TIGMI_space' },
   /** e.g. 'contact@tigmispace.ma' */
   email: null as string | null,

@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Instagram, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { SITE } from '@/lib/site'
-import { FadeUp } from '@/components/Reveal'
+import { FadeUpHero } from '@/components/Reveal'
 
 export const metadata: Metadata = {
   title: 'Contact',
   description: "Une question sur une pièce, une commande sur mesure ? Écrivez à l'atelier TIGMI.",
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {
@@ -48,7 +49,7 @@ export default function ContactPage() {
         <ul className="mt-12 grid gap-4 sm:grid-cols-2">
           {channels.map(({ icon: Icon, label, value, href, note }, index) => (
             <li key={label}>
-              <FadeUp delay={index * 0.08} className="h-full">
+              <FadeUpHero delay={index * 0.08} className="h-full">
               <a
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
@@ -64,11 +65,11 @@ export default function ContactPage() {
                   <span className="mt-1 block font-inter text-sm text-[#7A5C4A]">{note}</span>
                 </span>
               </a>
-              </FadeUp>
+              </FadeUpHero>
             </li>
           ))}
           <li>
-            <FadeUp delay={channels.length * 0.08} className="h-full">
+            <FadeUpHero delay={channels.length * 0.08} className="h-full">
             <div className="flex h-full items-start gap-4 rounded-2xl border border-[#E6B79C] bg-white/90 p-6">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#668C8A] text-white">
                 <MapPin size={22} aria-hidden />
@@ -79,7 +80,7 @@ export default function ContactPage() {
                 <span className="mt-1 block font-inter text-sm text-[#7A5C4A]">Livraison partout au Maroc et à l&apos;international</span>
               </span>
             </div>
-            </FadeUp>
+            </FadeUpHero>
           </li>
         </ul>
 

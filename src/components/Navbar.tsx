@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Heart, Menu, ShoppingCart, X } from 'lucide-react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { useDialog } from './useDialog'
 import { useCartStore } from '@/lib/cartStore'
 
 const NAV_LINKS = [
@@ -20,7 +21,7 @@ function Badge({ count, className }: { count: number; className: string }) {
   if (count <= 0) return null
   return (
     <span
-      className={`absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-inter text-[10px] font-bold leading-none text-white ${className}`}
+      className={`absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-inter text-[10px] font-bold leading-none text-white ${className}`}
       aria-hidden
     >
       {count > 99 ? '99+' : count}
@@ -38,12 +39,9 @@ export function Navbar() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
 
-  useEffect(() => {
-    if (!isMenuOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMenuOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [isMenuOpen])
+  const menuRef = useRef<HTMLDivElement>(null)
+  const closeMenu = useCallback(() => setIsMenuOpen(false), [])
+  useDialog(isMenuOpen, closeMenu, menuRef)
 
   const isActive = (href: string) => !href.includes('#') && pathname.startsWith(href)
 
@@ -73,10 +71,10 @@ export function Navbar() {
             </ul>
           </div>
 
-          <div className="flex items-center gap-5 sm:gap-7">
+          <div className="flex items-center gap-1 sm:gap-4">
             <Link
               href="/favoris"
-              className="relative hidden rounded-md p-1 text-black transition-colors hover:text-[#944C22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 sm:block"
+              className="relative rounded-full p-2 text-black transition-colors hover:text-[#944C22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
               aria-label={`Favoris (${favoriteCount})`}
             >
               <Heart size={24} strokeWidth={2} />
@@ -86,7 +84,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={openDrawer}
-              className="relative rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+              className="relative rounded-full p-2 transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
               aria-label={`Panier (${totalItems} article${totalItems > 1 ? 's' : ''})`}
               aria-expanded={isDrawerOpen}
             >
@@ -101,7 +99,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}
-              className="text-tigmi-dark transition-colors hover:text-tigmi-terracotta md:hidden"
+              className="-mr-2 rounded-full p-2 text-tigmi-dark transition-colors hover:text-tigmi-terracotta md:hidden"
               aria-label="Ouvrir le menu"
               aria-expanded={isMenuOpen}
             >
@@ -117,34 +115,59 @@ export function Navbar() {
           style={{ scaleX: progress }}
         />
 
-        {isMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-tigmi-dark/95 backdrop-blur-sm">
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              ref={menuRef}
+              key="menu"
+              className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-tigmi-dark/[0.97] backdrop-blur-sm md:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.25 } }}
+              transition={{ duration: 0.3 }}
+            >
               <button
                 type="button"
-                onClick={() => setIsMenuOpen(false)}
-                className="absolute right-6 top-6 text-white transition-colors hover:text-tigmi-gold"
+                onClick={closeMenu}
+                className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full p-2 text-white transition-colors hover:text-tigmi-gold"
                 aria-label="Fermer le menu"
               >
-                <X size={32} />
+                <X size={30} />
               </button>
-              <ul className="space-y-6">
+              <motion.ul
+                className="space-y-3"
+                initial="hidden"
+                animate="show"
+                variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.08 } } }}
+              >
                 {[{ label: 'Accueil', href: '/' }, ...NAV_LINKS].map((link) => (
-                  <li key={link.label}>
+                  <motion.li
+                    key={link.label}
+                    variants={{
+                      hidden: { opacity: 0, y: 18 },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+                    }}
+                  >
                     <Link
                       href={link.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block py-2 text-center font-prata text-xl text-white transition-colors hover:text-tigmi-gold"
+                      onClick={closeMenu}
+                      aria-current={link.href === pathname ? 'page' : undefined}
+                      className={`block px-6 py-3 text-center font-prata text-2xl transition-colors hover:text-tigmi-gold ${
+                        link.href === pathname ? 'text-tigmi-gold' : 'text-white'
+                      }`}
                     >
                       {link.label}
                       {link.href === '/favoris' && favoriteCount > 0 ? ` (${favoriteCount})` : ''}
                     </Link>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
-            </div>
-          </div>
-        )}
+              </motion.ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </nav>
   )

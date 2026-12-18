@@ -1,16 +1,11 @@
-'use client'
-
-import { motion } from 'framer-motion'
-
-/** Re-mounted on every navigation: each page fades in softly instead of appearing at once. */
+/**
+ * Re-mounted on every navigation, so each page plays a soft CSS entrance.
+ * Pure CSS: the content is visible from the first paint instead of waiting for JavaScript.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className="animate-enter" style={{ ['--enter-distance' as string]: '12px', animationDuration: '0.45s' }}>
       {children}
-    </motion.div>
+    </div>
   )
 }

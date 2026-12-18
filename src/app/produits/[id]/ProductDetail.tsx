@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Check, Heart, Minus, Plus, ShoppingCart, Star } from 'lucide-react'
 import type { Product } from '@/types'
 import { OrderModal } from '@/components/OrderModal'
-import { cartLineId, useCartStore } from '@/lib/cartStore'
+import { cartLineId, MAX_QUANTITY, useCartStore } from '@/lib/cartStore'
 import { formatMAD } from '@/lib/products'
 
 /** Interactive part of the product page: gallery, options, cart and order actions. */
@@ -103,7 +103,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-3 py-2 text-[#582913] disabled:opacity-40"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-[#582913] transition active:scale-90 disabled:opacity-40"
                   disabled={quantity <= 1}
                   aria-label="Diminuer la quantité"
                 >
@@ -114,8 +114,9 @@ export function ProductDetail({ product }: { product: Product }) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                  className="px-3 py-2 text-[#582913]"
+                  onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
+                  disabled={quantity >= MAX_QUANTITY}
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-[#582913] transition active:scale-90 disabled:opacity-40"
                   aria-label="Augmenter la quantité"
                 >
                   <Plus size={15} />
@@ -196,7 +197,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   <li key={review.author + review.text}>
                     <div className="mb-1 flex items-center justify-between">
                       <span className="font-inter text-sm font-semibold text-[#2D211D]">{review.author}</span>
-                      <span className="flex items-center gap-0.5 text-[#EEB727]" aria-label={`${review.rating} sur 5`}>
+                      <span className="flex items-center gap-0.5 text-[#EEB727]" role="img" aria-label={`${review.rating} sur 5`}>
                         {Array.from({ length: 5 }, (_, i) => (
                           <Star key={i} size={13} fill={i < review.rating ? 'currentColor' : 'none'} aria-hidden />
                         ))}

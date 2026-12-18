@@ -75,7 +75,7 @@ export function CategoriesSection() {
                 <h3 className="whitespace-pre-line font-garamond text-2xl font-semibold leading-[0.98] text-white sm:text-4xl xl:text-5xl">
                   {category.title}
                 </h3>
-                <p className="mt-1 font-inter text-[11px] font-semibold tracking-[0.14em] sm:text-sm text-[#D46D3A]">
+                <p className="mt-1 font-inter text-xs font-semibold tracking-[0.12em] sm:text-sm text-[#D46D3A]">
                   {category.label}
                 </p>
               </div>

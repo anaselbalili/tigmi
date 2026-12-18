@@ -22,7 +22,7 @@
   --color-tigmi-sand: #FBF7F0;
   --color-tigmi-leather: #6B3F2A;
   --color-tigmi-teal: #1E5C4B;
-  --color-tigmi-stone: #8B6E52;
+  --color-tigmi-stone: #765A43; /* darkened from #8B6E52 for WCAG AA contrast */
   --color-tigmi-border: #E8D5B8;
 }
 
@@ -46,10 +46,64 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  /* Keyboard focus: one clear, on-brand ring everywhere (mouse clicks stay clean). */
+  :focus-visible {
+    outline: 2px solid #944c22;
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  [role='button'],
+  input,
+  label,
+  select,
+  textarea {
+    touch-action: manipulation; /* no double-tap zoom delay on phones */
+  }
+
+  ::selection {
+    background: #944c22;
+    color: #fff;
+  }
+}
+
 body {
   background: #FAF8F5;
   color: var(--foreground);
   font-family: var(--font-inter);
+}
+
+/* Cart lists: no separator under the last line (lines may be wrapped in animated <li>). */
+.cart-lines > :last-child .cart-line,
+.cart-lines > .cart-line:last-child {
+  border-bottom: 0;
+}
+
+/* Entrance animation that starts with the first paint (no wait for JavaScript), used by the
+   hero and by each page on navigation. Skipped entirely when reduced motion is requested. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-distance, 18px));
+  }
+}
+
+.animate-enter {
+  animation: enter-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
 }
 
 .font-cormorant-force {

@@ -11,7 +11,7 @@ import { SmoothScroll } from '@/components/SmoothScroll'
 import { Navbar } from '@/components/Navbar'
 import { CartDrawer } from '@/components/CartDrawer'
 import { OrderModal } from '@/components/OrderModal'
-import { useCartStore } from '@/lib/cartStore'
+import { STORAGE_KEYS, useCartStore } from '@/lib/cartStore'
 
 interface LayoutClientProps {
   children: React.ReactNode
@@ -22,23 +22,27 @@ export function LayoutClient({ children, footer }: LayoutClientProps) {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
   const cartItems = useCartStore((state) => state.items)
   const clearCart = useCartStore((state) => state.clearCart)
-  const hydrateFavorites = useCartStore((state) => state.hydrateFavorites)
+  const hydrate = useCartStore((state) => state.hydrate)
 
   useEffect(() => {
-    hydrateFavorites()
-  }, [hydrateFavorites])
+    hydrate()
+    // Keep several open tabs in sync.
+    const onStorage = (e: StorageEvent) => {
+      if (e.key && STORAGE_KEYS.includes(e.key)) hydrate()
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [hydrate])
 
-  const handleOrderSuccess = () => {
-    clearCart()
-    setIsOrderModalOpen(false)
-  }
+  // Keep the modal open on success: it shows the order number.
+  const handleOrderSuccess = () => clearCart()
 
   return (
     // reducedMotion="user": every framer animation is skipped when the OS asks for reduced motion.
     <MotionConfig reducedMotion="user">
       <SmoothScroll />
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main id="contenu" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       {footer}
       <CartDrawer onOrderClick={() => setIsOrderModalOpen(true)} />
       <OrderModal

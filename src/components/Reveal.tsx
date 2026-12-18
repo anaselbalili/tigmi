@@ -30,23 +30,23 @@ export function FadeUp({
   )
 }
 
-/** Hero / above-the-fold: animate on mount. */
+/**
+ * Hero / above-the-fold: CSS entrance that runs from the first paint, so the main content is
+ * never held back waiting for JavaScript (keeps Largest Contentful Paint fast).
+ */
 export function FadeUpHero({
   children,
-  className,
+  className = '',
   delay = 0,
-  ...props
-}: DivProps & { delay?: number }) {
+}: {
+  children?: React.ReactNode
+  className?: string
+  delay?: number
+}) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 22 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.58, delay, ease }}
-      {...props}
-    >
+    <div className={`animate-enter ${className}`} style={{ animationDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 

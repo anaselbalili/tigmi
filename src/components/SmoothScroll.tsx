@@ -5,6 +5,21 @@ import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 
 let lenis: Lenis | null = null
+let locks = 0
+
+/** Pause page scrolling while a modal or drawer is open (counted, so overlays can stack). */
+export function lockScroll() {
+  locks += 1
+  lenis?.stop()
+  document.documentElement.style.overflow = 'hidden'
+  return () => {
+    locks = Math.max(0, locks - 1)
+    if (locks === 0) {
+      lenis?.start()
+      document.documentElement.style.overflow = ''
+    }
+  }
+}
 
 /**
  * Eased, inertia-based page scrolling (Lenis). Off for people who ask for reduced motion,

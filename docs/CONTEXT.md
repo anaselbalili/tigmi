@@ -42,11 +42,16 @@ src/
     panier/  favoris/       cart and favourites pages (client views)
     contact/page.tsx        channels from lib/site.ts (email/WhatsApp hidden until filled in)
     not-found.tsx           French 404
-    api/order/route.ts      POST: only console.logs the payload (Lot 2)
+    api/order/route.ts      POST: Zod validation, prices recomputed from lib/products, honeypot, rate limit,
+                            order number; delivery in lib/orderDelivery.ts (Resend e-mail, .orders/ in dev, wa.me link);
+                            503 in production when no channel is configured (never a fake success)
+    api/newsletter/route.ts POST: e-mails the sign-up to ORDER_EMAIL_TO (dev: .orders/newsletter.jsonl)
   components/  Navbar, Footer, CartDrawer, CartItem, OrderModal, ProductArchCard (shared card), Button, Reveal
   lib/
     products.ts             SINGLE SOURCE of products + CATEGORIES + helpers (getProduct, formatMAD...)
-    cartStore.ts            Zustand: cart lines keyed by product+colour (in memory, Lot 2 = persist) + favourites (localStorage)
+    cartStore.ts            Zustand: cart lines keyed by product+colour + favourites, both in localStorage
+                            (cart saved as ids only, rebuilt from the catalogue; synced across tabs)
+    order.ts                shared Zod schemas + server pricing + order id (TG-YYMMDD-XXXX)
     site.ts                 contact details (TODO: real email / WhatsApp)
     testimonials.ts         home carousel reviews (placeholders)
 next.config.ts              308 redirect /product-pages -> /boutique
@@ -63,12 +68,26 @@ Tailwind v4 theme lives in `globals.css` (`@theme inline`), including the `tigmi
 - One product source of truth: `lib/products.ts`. Product id = URL slug.
 - Nav links must be absolute (`/#our-story`) so they work from every page.
 
+## Security
+- Headers in `next.config.ts`: CSP without nonces (keeps pages static; `'unsafe-eval'` only in dev), HSTS (prod),
+  X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP; `poweredByHeader: false`; API `no-store`.
+- Zod is imported from `@/lib/zod` (jitless, so it never probes `new Function` against the CSP).
+- API guards in `lib/http.ts`: same-origin check, JSON content-type, body size cap; `lib/rateLimit.ts` (in-memory).
+- `/.orders/` (dev order copies, personal data) and `.env*` are git-ignored; `.env.example` is tracked.
+
+## Motion & overlays
+- Above-the-fold entrances are CSS (`.animate-enter`, `FadeUpHero`, `app/template.tsx`) so content paints without
+  waiting for JS (LCP). Below the fold: framer-motion `FadeUp`/`ScaleFade` (whileInView).
+- Overlays (cart drawer, mobile menu, order modal) use `components/useDialog.ts`: Esc, focus trap, focus restore,
+  scroll lock via `lockScroll()` from `SmoothScroll.tsx` (Lenis). `MotionConfig reducedMotion="user"`.
+
 ## Known issues (top)
-See §9 of the cahier des charges. Left after Lot 1:
-1. Orders go nowhere (`console.log`), yet the UI says the details were e-mailed; server trusts client totals.
-2. Cart is not persisted across reloads; order modal still in English; footer newsletter is a dead form.
-3. Placeholder content to replace: product prices/specs/reviews, testimonials, contact email/WhatsApp.
+See §9 of the cahier des charges. Left after Lot 2:
+1. E-mail delivery needs `.env.local` (see `.env.example`: RESEND_API_KEY, ORDER_EMAIL_TO, ORDER_EMAIL_FROM);
+   customer acknowledgements need a verified sender domain in Resend.
+2. Placeholder content to replace: contact email/WhatsApp (`lib/site.ts`), social links, some prices/specs/reviews, testimonials.
+3. Rate limiting is in-memory (per server instance).
 
 ## Roadmap
-Lot 0 cleanup ✅ → Lot 1 data & navigation ✅ → Lot 2 cart & real order delivery →
+Lot 0 cleanup ✅ → Lot 1 data & navigation ✅ → Lot 2 cart & orders ✅ → Lot 3 polish ✅ → Lot 2 cart & real order delivery →
 Lot 3 polish (FR, responsive, a11y, SEO) → Lot 4 Vercel deploy + portfolio README.

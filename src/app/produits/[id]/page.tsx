@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import { ProductArchCard } from '@/components/ProductArchCard'
 import { FadeUp } from '@/components/Reveal'
 import { CATEGORIES, getProduct, getSimilarProducts, PRODUCTS } from '@/lib/products'
+import { SITE } from '@/lib/site'
 import { ProductDetail } from './ProductDetail'
 
 type Props = { params: Promise<{ id: string }> }
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: product.name,
     description: product.description,
+    alternates: { canonical: `/produits/${product.id}` },
     openGraph: { title: product.name, description: product.description, images: [product.images[0]] },
   }
 }
@@ -33,8 +35,31 @@ export default async function ProductPage({ params }: Props) {
   const category = CATEGORIES.find((c) => c.id === product.category)
   const similar = getSimilarProducts(product)
 
+  // Structured data for search engines. Ratings are left out while reviews are placeholders.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    image: product.images.map((src) => `${SITE.url}${src}`),
+    brand: { '@type': 'Brand', name: SITE.name },
+    category: category?.label,
+    offers: {
+      '@type': 'Offer',
+      price: product.priceMAD,
+      priceCurrency: 'MAD',
+      availability: 'https://schema.org/MadeToOrder',
+      url: `${SITE.url}/produits/${product.id}`,
+    },
+  }
+
   return (
     <section className="py-10 md:py-16">
+      <script
+        type="application/ld+json"
+        // JSON.stringify output with "<" escaped cannot close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <div className="mx-auto max-w-[100rem] px-4 lg:px-6">
         <nav aria-label="Fil d'Ariane" className="mb-6 font-inter text-sm text-[#7A5C4A]">
           <ol className="flex flex-wrap items-center gap-1.5">
