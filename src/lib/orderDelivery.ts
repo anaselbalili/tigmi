@@ -8,7 +8,7 @@
  * 3. A pre-filled WhatsApp link (when SITE.whatsapp is set) is always offered to the customer.
  */
 
-import { mkdir, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Customer, PricedLine } from '@/lib/order'
 import { formatMAD } from '@/lib/products'
@@ -84,6 +84,32 @@ async function sendEmail(to: string, subject: string, html: string, text: string
 }
 
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.ORDER_EMAIL_TO)
+
+/** Plain-text e-mail to the shop owner (newsletter, contact form). Returns false if not sent. */
+export async function notifyOwner(subject: string, text: string, replyTo?: string): Promise<boolean> {
+  if (!emailConfigured()) return false
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.ORDER_EMAIL_FROM || 'TIGMI <onboarding@resend.dev>',
+      to: [process.env.ORDER_EMAIL_TO],
+      subject,
+      text,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+    }),
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null)
+  if (!response?.ok) console.error('[mail] sending failed', response?.status)
+  return Boolean(response?.ok)
+}
+
+/** Development only: keep a local copy in .orders/ (git-ignored). */
+export async function saveLocally(file: string, entry: unknown) {
+  const dir = path.join(process.cwd(), '.orders')
+  await mkdir(dir, { recursive: true })
+  await appendFile(path.join(dir, file), JSON.stringify(entry) + '\n')
+}
 
 export function whatsappUrl(order: PlacedOrder) {
   if (!SITE.whatsapp) return undefined

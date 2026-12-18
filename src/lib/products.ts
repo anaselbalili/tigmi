@@ -2,8 +2,10 @@
  * TIGMI catalogue: the single source of truth for products.
  * Every page (home, shop, product page, cart, favourites, order API) reads from here.
  *
- * Demo content: names, photos and the 1 300 Dh "Édition Atlas" come from the design;
- * the other prices, specs and reviews are placeholders to replace with real data.
+ * Prices (MAD) are set against what comparable handmade pieces sell for in Moroccan shops
+ * (survey of December 2026: Artiland, Cascadia, artisanat-et-decoration, Jumia, Hachkar),
+ * positioned at the artisan / boutique level. The 1 300 Dh "Édition Atlas" comes from the design.
+ * Euro prices are derived from MAD_PER_EUR. Reviews are still placeholders.
  */
 import type { Product, ProductCategory } from '@/types'
 
@@ -14,15 +16,17 @@ export const CATEGORIES: { id: ProductCategory; label: string; image: string }[]
   { id: 'maroquinerie', label: 'Maroquinerie', image: '/maroquinerie.webp' },
 ]
 
-export const PRODUCTS: Product[] = [
+/** Bank Al-Maghrib reference rate, December 2026 (≈ 11 DH for 1 €). */
+export const MAD_PER_EUR = 11
+
+const CATALOGUE: Omit<Product, 'priceEUR'>[] = [
   {
     id: 'assise-majestueuse',
     name: "L'Assise Majestueuse",
-    priceMAD: 1650,
-    priceEUR: 165,
+    priceMAD: 1450,
     category: 'mobilier',
     description: 'Tabouret en cuir véritable et bois de cèdre noble.',
-    images: ['/product4.webp', '/chaise3.webp'],
+    images: ['/product4.webp', '/assise-majestueuse-2.webp'],
     artisan: 'Atelier Tigmi',
     region: 'Marrakech',
     details: ['Bois de cèdre massif', 'Cuir gravé à la main', 'Finition artisanale premium'],
@@ -45,10 +49,9 @@ export const PRODUCTS: Product[] = [
     id: 'assise-imperiale-atlas',
     name: "L'Assise Impériale — Édition Atlas",
     priceMAD: 1300,
-    priceEUR: 130,
     category: 'mobilier',
     description: 'Pouf en cuir bicolore cousu main sur piètement en bois tourné.',
-    images: ['/chaise2.webp', '/mobiler.webp'],
+    images: ['/assise-imperiale.webp', '/mobiler.webp'],
     artisan: 'Atelier Tigmi',
     region: 'Fès',
     details: ['Cuir d’agneau bicolore', 'Broderie traditionnelle', 'Piètement en bois tourné'],
@@ -69,11 +72,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'assise-signature',
     name: 'Assise Signature',
-    priceMAD: 1450,
-    priceEUR: 145,
+    priceMAD: 1350,
     category: 'mobilier',
     description: 'Pouf en cuir gravé main sur base en bois sculpté.',
-    images: ['/chaise1.webp'],
+    images: ['/assise-signature.webp'],
     artisan: 'Atelier Tigmi',
     region: 'Marrakech',
     details: ['Cuir gravé et étoile brodée', 'Base en bois sculpté teinté', 'Assise rembourrée'],
@@ -91,11 +93,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'tabouret-nomade',
     name: 'Tabouret Nomade',
-    priceMAD: 750,
-    priceEUR: 75,
+    priceMAD: 690,
     category: 'mobilier',
     description: 'Tabouret pliant en cuir tendu et bois de cèdre, inspiré des campements.',
-    images: ['/chaise4.webp'],
+    images: ['/tabouret-nomade.webp'],
     artisan: 'Atelier Tigmi',
     region: 'Zagora',
     details: ['Pliable et léger', 'Cuir épais tendu', 'Pieds en cèdre brut'],
@@ -110,8 +111,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'gueridon-azur',
     name: 'Guéridon Azur',
-    priceMAD: 1290,
-    priceEUR: 129,
+    priceMAD: 1890,
     category: 'decoration',
     description: "Table d'appoint en zellige traditionnel et laiton brossé.",
     images: ['/product1.webp'],
@@ -136,8 +136,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'lanterne-eclat-aura',
     name: 'Lanterne Éclat Aura',
-    priceMAD: 980,
-    priceEUR: 98,
+    priceMAD: 1150,
     category: 'luminaire',
     description: 'Cuivre ciselé pour une ambiance tamisée et chaleureuse.',
     images: ['/product3.webp'],
@@ -162,8 +161,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'besace-heritage',
     name: 'Besace Héritage',
-    priceMAD: 890,
-    priceEUR: 89,
+    priceMAD: 690,
     category: 'maroquinerie',
     description: 'Maroquinerie en cuir véritable bordeaux aux finitions fines.',
     images: ['/product2.webp'],
@@ -186,6 +184,11 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ]
+
+export const PRODUCTS: Product[] = CATALOGUE.map((product) => ({
+  ...product,
+  priceEUR: Math.round(product.priceMAD / MAD_PER_EUR),
+}))
 
 /** The four pieces featured on the home page ("Collection Exclusive Heritage"). */
 export const HERITAGE_IDS = ['assise-majestueuse', 'lanterne-eclat-aura', 'besace-heritage', 'gueridon-azur']

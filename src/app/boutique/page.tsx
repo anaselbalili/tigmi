@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ProductArchCard } from '@/components/ProductArchCard'
-import { FadeUp } from '@/components/Reveal'
+import { ProductGrid } from './ProductGrid'
+import type { Product } from '@/types'
 import { CATEGORIES, getProductsByCategory, isCategory, PRODUCTS } from '@/lib/products'
 
 export const metadata: Metadata = {
@@ -12,14 +12,25 @@ export const metadata: Metadata = {
   alternates: { canonical: '/boutique' },
 }
 
+const SORTS = [
+  { id: undefined, label: 'Sélection', apply: (list: Product[]) => list },
+  { id: 'prix-croissant', label: 'Prix croissant', apply: (list: Product[]) => [...list].sort((a, b) => a.priceMAD - b.priceMAD) },
+  { id: 'prix-decroissant', label: 'Prix décroissant', apply: (list: Product[]) => [...list].sort((a, b) => b.priceMAD - a.priceMAD) },
+] as const
+
 export default async function BoutiquePage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
-  const { categorie } = await searchParams
+  const { categorie, tri } = await searchParams
   const active = isCategory(categorie) ? categorie : undefined
-  const products = getProductsByCategory(active)
+  const sort = SORTS.find((s) => s.id === tri) ?? SORTS[0]
+  const products = sort.apply(getProductsByCategory(active))
+  const shopHref = (params: { categorie?: string; tri?: string }) => {
+    const query = new URLSearchParams(Object.entries(params).filter((entry): entry is [string, string] => !!entry[1]))
+    return query.size ? `/boutique?${query}` : '/boutique'
+  }
   const activeLabel = CATEGORIES.find((c) => c.id === active)?.label
 
   return (
@@ -55,7 +66,7 @@ export default async function BoutiquePage({
             return (
               <Link
                 key={category.id}
-                href={isActive ? '/boutique' : `/boutique?categorie=${category.id}`}
+                href={shopHref({ categorie: isActive ? undefined : category.id, tri: sort.id })}
                 scroll={false}
                 aria-current={isActive ? 'page' : undefined}
                 className={`group relative block overflow-hidden rounded-t-[160px] rounded-b-[20px] border bg-white/90 p-2.5 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] sm:p-4 ${
@@ -97,22 +108,34 @@ export default async function BoutiquePage({
               <>Toutes les pièces · {products.length}</>
             )}
           </p>
-          {active && (
-            <Link href="/boutique" scroll={false} className="font-inter text-sm font-medium text-[#944C22] hover:underline">
-              Voir toutes les collections
-            </Link>
-          )}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {active && (
+              <Link href={shopHref({ tri: sort.id })} scroll={false} className="font-inter text-sm font-medium text-[#944C22] hover:underline">
+                Toutes les collections
+              </Link>
+            )}
+            <nav aria-label="Trier les pièces" className="flex items-center gap-1 rounded-full border border-[#E6B79C] bg-white/80 p-1">
+              {SORTS.map((option) => {
+                const isCurrent = option.id === sort.id
+                return (
+                  <Link
+                    key={option.label}
+                    href={shopHref({ categorie: active, tri: option.id })}
+                    scroll={false}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    className={`rounded-full px-3 py-1.5 font-inter text-xs font-medium transition-colors sm:text-sm ${
+                      isCurrent ? 'bg-[#944C22] text-white' : 'text-[#5A4134] hover:bg-[#F3EEE7]'
+                    }`}
+                  >
+                    {option.label}
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
         </div>
 
-        <ul className="mt-8 grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {products.map((product, index) => (
-            <li key={product.id} className="flex w-full justify-center">
-              <FadeUp delay={(index % 4) * 0.06} className="flex w-full justify-center">
-                <ProductArchCard product={product} />
-              </FadeUp>
-            </li>
-          ))}
-        </ul>
+        <ProductGrid products={products} />
       </section>
     </>
   )

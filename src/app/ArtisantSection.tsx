@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Cormorant_Garamond } from 'next/font/google'
 import { ArrowRight, ArrowUpRight, Play, X } from 'lucide-react'
-import { FadeUp } from '@/components/Reveal'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { FadeUp, ImageReveal } from '@/components/Reveal'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext'],
@@ -13,6 +14,9 @@ const cormorant = Cormorant_Garamond({
 
 export function ArtisantSection() {
   const modalVideoRef = useRef<HTMLVideoElement>(null)
+  const bannerRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: bannerRef, offset: ['start end', 'end start'] })
+  const bannerY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   const handleOpenModal = () => {
@@ -47,16 +51,17 @@ export function ArtisantSection() {
     <section id="artisant" className="bg-transparent py-16 md:py-20">
       <div className="relative mx-auto max-w-[100rem] px-3 pb-0 sm:px-4 md:pb-24 lg:px-4">
         <div className="relative overflow-visible">
-          <FadeUp>
-          <div className="relative aspect-[1536/550] overflow-hidden rounded-[22px]">
-            <Image
-              src="/maskvideo.webp"
-              alt="Artisan maroquinier au travail dans son atelier"
-              fill
-              className="object-cover"
-              sizes="100vw"
-              priority={false}
-            />
+          <ImageReveal>
+          <div ref={bannerRef} className="relative aspect-[16/10] overflow-hidden rounded-[22px] sm:aspect-[1536/550]">
+            <motion.div className="absolute inset-x-0 -inset-y-[8%]" style={{ y: bannerY }}>
+              <Image
+                src="/maskvideo.webp"
+                alt="Artisan maroquinier au travail dans son atelier"
+                fill
+                className="object-cover"
+                sizes="100vw"
+              />
+            </motion.div>
             <div className="pointer-events-none absolute inset-0 rounded-[22px] bg-black/15" />
           </div>
           <div className="absolute inset-0 flex items-center justify-center">
@@ -64,12 +69,13 @@ export function ArtisantSection() {
               type="button"
               aria-label="Lire la video"
               onClick={handleOpenModal}
-              className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-[2px] transition hover:bg-black/65 md:h-20 md:w-20"
+              className="relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-[2px] transition duration-300 hover:scale-110 hover:bg-black/65 md:h-20 md:w-20"
             >
-              <Play size={32} className="ml-1 md:size-9" fill="currentColor" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-white/25 [animation-duration:2.4s] motion-reduce:hidden" aria-hidden />
+              <Play size={32} className="relative ml-1 md:size-9" fill="currentColor" />
             </button>
           </div>
-          </FadeUp>
+          </ImageReveal>
 
           <FadeUp delay={0.1}>
           <div className="relative -mt-2 ml-0 max-w-[760px] rounded-[22px] border-2 border-[#8B4A2A] bg-[#FAF8F5] p-6 shadow-[0_8px_24px_rgba(88,41,19,0.12)] md:absolute md:bottom-[-220px] md:left-0 md:mt-0 md:w-[55%] md:max-w-none md:p-8">

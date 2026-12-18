@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { FadeUp, ScaleFade } from '@/components/Reveal'
+import { ArrowRight } from 'lucide-react'
+import { FadeUp, ImageReveal } from '@/components/Reveal'
 
 const categories = [
   {
@@ -55,32 +56,34 @@ export function CategoriesSection() {
 
         <div className="mx-auto grid max-w-[1560px] grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {categories.map((category, index) => (
-            <ScaleFade key={category.label} delay={index * 0.06} className="w-full">
+            <ImageReveal key={category.label} delay={index * 0.09} radius={18} className="w-full">
             <Link
               href={`/boutique?categorie=${category.category}`}
-              aria-label={`${category.title.replace('\n', ' ')} — ${category.label.toLowerCase()}`}
               className="group relative block aspect-[368/704] max-h-[704px] w-full overflow-hidden rounded-[18px] shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] focus-visible:ring-offset-2"
             >
               <div className="relative h-full w-full overflow-hidden">
                 <Image
                   src={category.image}
-                  alt={category.label}
+                  alt=""
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                   sizes="(min-width: 1024px) 25vw, 50vw"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 md:p-5">
+              <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-4 md:p-5 md:group-hover:-translate-y-8">
                 <h3 className="whitespace-pre-line font-garamond text-2xl font-semibold leading-[0.98] text-white sm:text-4xl xl:text-5xl">
                   {category.title}
                 </h3>
                 <p className="mt-1 font-inter text-xs font-semibold tracking-[0.12em] sm:text-sm text-[#D46D3A]">
                   {category.label}
                 </p>
+                <span className="absolute bottom-0 left-3 hidden translate-y-full items-center gap-1.5 pt-2 font-inter text-sm font-medium text-white opacity-0 transition-opacity duration-500 sm:left-4 md:left-5 md:inline-flex md:group-hover:opacity-100" aria-hidden>
+                  Découvrir la collection <ArrowRight size={15} />
+                </span>
               </div>
             </Link>
-            </ScaleFade>
+            </ImageReveal>
           ))}
         </div>
       </div>

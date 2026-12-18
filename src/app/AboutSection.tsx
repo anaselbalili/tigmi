@@ -6,7 +6,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Cormorant_Garamond } from 'next/font/google'
 import { ArrowRight } from 'lucide-react'
-import { FadeUp, ScaleFade } from '@/components/Reveal'
+import { FadeUp, ImageReveal } from '@/components/Reveal'
 
 /** Same face as layout; `className` applies the actual @font-face (more reliable than CSS var alone). */
 const cormorant = Cormorant_Garamond({
@@ -93,7 +93,7 @@ export function AboutSection() {
           </div>
 
           {/* Center — about.svg as authored (377×577), no frame/border */}
-          <ScaleFade className="flex justify-center lg:col-span-4">
+          <ImageReveal radius={0} className="flex justify-center lg:col-span-4">
             <Image
               src="/about.webp"
               width={377}
@@ -103,7 +103,7 @@ export function AboutSection() {
               sizes="(min-width:1024px) 377px, 100vw"
               priority={false}
             />
-          </ScaleFade>
+          </ImageReveal>
 
           {/* Right — copy + CTA */}
           <FadeUp delay={0.12} className="flex flex-col justify-center gap-8 lg:col-span-4">

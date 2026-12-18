@@ -2,7 +2,8 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { Check, Heart, Minus, Plus, ShoppingCart, Star } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Check, ChevronLeft, ChevronRight, Hammer, Heart, MessageCircle, Minus, Plus, ShoppingCart, Star } from 'lucide-react'
 import type { Product } from '@/types'
 import { OrderModal } from '@/components/OrderModal'
 import { cartLineId, MAX_QUANTITY, useCartStore } from '@/lib/cartStore'
@@ -10,7 +11,10 @@ import { formatMAD } from '@/lib/products'
 
 /** Interactive part of the product page: gallery, options, cart and order actions. */
 export function ProductDetail({ product }: { product: Product }) {
-  const [imageIndex, setImageIndex] = useState(0)
+  const [[imageIndex, direction], setImage] = useState<[number, number]>([0, 0])
+  const imageCount = product.images.length
+  const showImage = (next: number) =>
+    setImage(([current]) => [((next % imageCount) + imageCount) % imageCount, next > current ? 1 : -1])
   const [quantity, setQuantity] = useState(1)
   const [color, setColor] = useState(product.colorOptions[0]?.name)
   const [isOrderOpen, setIsOrderOpen] = useState(false)
@@ -37,16 +41,67 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         {/* Gallery */}
         <div>
-          <div className="relative aspect-square overflow-hidden rounded-3xl bg-[#F3EEE7] md:aspect-[4/3] lg:aspect-[1/1.05]">
-            <Image
-              key={product.images[imageIndex]}
-              src={product.images[imageIndex]}
-              alt={product.name}
-              fill
-              priority
-              className="object-cover"
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
+          <div
+            className="group/gallery relative aspect-square overflow-hidden rounded-3xl bg-[#F3EEE7] md:aspect-[4/3] lg:aspect-[1/1.05]"
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowRight') showImage(imageIndex + 1)
+              if (event.key === 'ArrowLeft') showImage(imageIndex - 1)
+            }}
+          >
+            <AnimatePresence initial={false} custom={direction}>
+              <motion.div
+                key={imageIndex}
+                custom={direction}
+                className="absolute inset-0"
+                variants={{
+                  enter: (d: number) => ({ opacity: 0, x: d * 40, scale: 1.02 }),
+                  center: { opacity: 1, x: 0, scale: 1 },
+                  exit: (d: number) => ({ opacity: 0, x: d * -40 }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                drag={imageCount > 1 ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -60) showImage(imageIndex + 1)
+                  else if (info.offset.x > 60) showImage(imageIndex - 1)
+                }}
+              >
+                <Image
+                  src={product.images[imageIndex]}
+                  alt={imageCount > 1 ? `${product.name} — photo ${imageIndex + 1} sur ${imageCount}` : product.name}
+                  fill
+                  priority={imageIndex === 0}
+                  draggable={false}
+                  className="pointer-events-none select-none object-cover"
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                />
+              </motion.div>
+            </AnimatePresence>
+            {imageCount > 1 && (
+              <>
+                {[
+                  { step: -1, label: 'Photo précédente', Icon: ChevronLeft, side: 'left-3' },
+                  { step: 1, label: 'Photo suivante', Icon: ChevronRight, side: 'right-3' },
+                ].map(({ step, label, Icon, side }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => showImage(imageIndex + step)}
+                    aria-label={label}
+                    className={`absolute top-1/2 ${side} z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#582913] shadow-md transition-[opacity,transform] duration-300 hover:scale-105 focus-visible:opacity-100 md:opacity-0 md:group-hover/gallery:opacity-100`}
+                  >
+                    <Icon size={20} aria-hidden />
+                  </button>
+                ))}
+                <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/45 px-3 py-1 font-inter text-xs tabular-nums text-white backdrop-blur-sm" aria-hidden>
+                  {imageIndex + 1} / {imageCount}
+                </span>
+              </>
+            )}
           </div>
           {product.images.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label="Photos du produit">
@@ -54,14 +109,21 @@ export function ProductDetail({ product }: { product: Product }) {
                 <button
                   key={src}
                   type="button"
-                  onClick={() => setImageIndex(i)}
+                  onClick={() => showImage(i)}
                   aria-label={`Photo ${i + 1}`}
                   aria-pressed={i === imageIndex}
-                  className={`relative h-20 w-20 overflow-hidden rounded-xl border-2 transition-all ${
-                    i === imageIndex ? 'border-[#944C22]' : 'border-transparent opacity-70 hover:opacity-100'
+                  className={`relative h-20 w-20 overflow-hidden rounded-xl transition-opacity duration-300 ${
+                    i === imageIndex ? '' : 'opacity-60 hover:opacity-100'
                   }`}
                 >
                   <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                  {i === imageIndex && (
+                    <motion.span
+                      layoutId={`thumb-${product.id}`}
+                      className="absolute inset-0 rounded-xl border-2 border-[#944C22]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
                 </button>
               ))}
             </div>
@@ -81,7 +143,10 @@ export function ProductDetail({ product }: { product: Product }) {
               </a>
             )}
           </div>
-          <p className="font-inter text-3xl font-semibold text-[#C16C2F]">{formatMAD(product.priceMAD)}</p>
+          <p className="flex items-baseline gap-3">
+            <span className="font-inter text-3xl font-semibold text-[#C16C2F]">{formatMAD(product.priceMAD)}</span>
+            <span className="font-inter text-sm text-[#7A5C4A]">≈ {product.priceEUR}&nbsp;€</span>
+          </p>
           <p className="font-inter text-base leading-relaxed text-[#3E2B22]">{product.description}</p>
           <ul className="space-y-1.5">
             {product.details.map((detail) => (
@@ -151,14 +216,26 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <button
+            <motion.button
               type="button"
               onClick={handleAdd}
+              whileTap={{ scale: 0.97 }}
               className="inline-flex min-w-[220px] flex-1 items-center justify-center gap-2 rounded-full bg-[#944C22] px-6 py-3.5 font-inter text-base font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] focus-visible:ring-offset-2"
             >
-              {justAdded ? <Check size={18} aria-hidden /> : <ShoppingCart size={18} aria-hidden />}
-              {justAdded ? 'Ajouté au panier' : 'Ajouter au panier'}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={justAdded ? 'added' : 'add'}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="inline-flex items-center gap-2"
+                >
+                  {justAdded ? <Check size={18} aria-hidden /> : <ShoppingCart size={18} aria-hidden />}
+                  {justAdded ? 'Ajouté au panier' : 'Ajouter au panier'}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
             <button
               type="button"
               onClick={() => setIsOrderOpen(true)}
@@ -166,16 +243,30 @@ export function ProductDetail({ product }: { product: Product }) {
             >
               Commander maintenant
             </button>
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.85 }}
               onClick={() => toggleFavorite(product.id)}
               aria-pressed={isFavorite}
               aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
               className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center self-center rounded-full border border-[#E6B79C] text-[#582913] transition-colors hover:border-[#944C22]"
             >
-              <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} />
-            </button>
+              <motion.span key={String(isFavorite)} initial={{ scale: isFavorite ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>
+                <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} className={isFavorite ? 'text-[#9D1A2A]' : ''} />
+              </motion.span>
+            </motion.button>
           </div>
+
+          <ul className="grid gap-2 rounded-xl bg-[#F3EEE7] p-4 font-inter text-sm text-[#3E2B22] sm:grid-cols-2">
+            <li className="flex items-start gap-2">
+              <Hammer size={16} className="mt-0.5 shrink-0 text-[#944C22]" aria-hidden />
+              Façonnée à la main, à la commande
+            </li>
+            <li className="flex items-start gap-2">
+              <MessageCircle size={16} className="mt-0.5 shrink-0 text-[#944C22]" aria-hidden />
+              Aucun paiement en ligne : l&apos;atelier vous recontacte pour confirmer
+            </li>
+          </ul>
 
           <div className="rounded-xl border border-[#E6B79C] bg-white/80 p-4">
             <h2 className="font-cormorant-force text-2xl text-[#582913]">Fiche technique</h2>

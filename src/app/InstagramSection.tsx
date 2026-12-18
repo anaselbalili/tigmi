@@ -1,6 +1,9 @@
+'use client'
+
 import Image from 'next/image'
 import { Play } from 'lucide-react'
-import { FadeUp } from '@/components/Reveal'
+import { motion } from 'framer-motion'
+import { FadeUp, Stagger, staggerItem } from '@/components/Reveal'
 
 const IG_URL = 'https://instagram.com/TIGMI_space'
 
@@ -19,8 +22,8 @@ export function InstagramSection() {
     <section id="instagram" className="bg-transparent py-20 md:py-24">
       <div className="mx-auto max-w-[100rem] px-3 sm:px-4 lg:px-4">
         {/* One motion wrapper so flex/grid children stay direct descendants (layout intact). */}
-        <FadeUp className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3">
+        <div className="flex flex-col gap-6">
+          <FadeUp className="grid grid-cols-1 items-center gap-4 md:grid-cols-3">
             <div className="flex items-center gap-3">
               <Image src="/igavatar.svg" alt="TIGMI" width={80} height={80} className="rounded-full" />
               <div>
@@ -37,11 +40,12 @@ export function InstagramSection() {
               S&apos;abonner
             </a>
             <div className="hidden md:block" />
-          </div>
+          </FadeUp>
 
           {/* 1 col on phones, 2×2 grid on tablets, xl+: three fixed 323×596 tiles + a flexible stack */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:flex xl:flex-row xl:flex-nowrap">
-            <a
+          <Stagger gap={0.1} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:flex xl:flex-row xl:flex-nowrap">
+            <motion.a
+              variants={staggerItem}
               href={IG_URL}
               target="_blank"
               rel="noreferrer"
@@ -51,9 +55,8 @@ export function InstagramSection() {
                 src="/igreel.webp"
                 alt="Reel Instagram TIGMI"
                 fill
-                className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
+                className="object-cover blur-0 transition duration-500 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
                 sizes={IG_FIXED_TILE_SIZES}
-                priority
               />
               <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/45 group-focus-within:bg-black/45" />
               <div className="absolute right-3 top-3 rounded-full bg-black/45 p-2 text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
@@ -65,15 +68,15 @@ export function InstagramSection() {
                   Regarder le Reel
                 </p>
               </div>
-            </a>
+            </motion.a>
 
-            <div className={`flex min-h-70 flex-col gap-4 ${igStackColumnClass}`}>
+            <motion.div variants={staggerItem} className={`flex min-h-70 flex-col gap-4 ${igStackColumnClass}`}>
               <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl sm:min-h-0">
                 <Image
                   src="/igimage.webp"
                   alt="Publication Instagram TIGMI"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.04]"
                   sizes={IG_STACK_IMAGE_SIZES}
                 />
               </article>
@@ -82,13 +85,13 @@ export function InstagramSection() {
                   src="/website.png"
                   alt="Publication Instagram : le site TIGMI"
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 hover:scale-[1.04]"
                   sizes={IG_STACK_IMAGE_SIZES}
                 />
               </article>
-            </div>
+            </motion.div>
 
-            <article className={`relative min-h-70 overflow-hidden rounded-2xl ${igFixedTileClass}`}>
+            <motion.article variants={staggerItem} className={`group relative min-h-70 overflow-hidden rounded-2xl ${igFixedTileClass}`}>
               <Image
                 src="/prodig.webp"
                 alt="Publication Instagram : produits TIGMI"
@@ -96,9 +99,10 @@ export function InstagramSection() {
                 className="object-cover"
                 sizes={IG_FIXED_TILE_SIZES}
               />
-            </article>
+            </motion.article>
 
-            <a
+            <motion.a
+              variants={staggerItem}
               href={IG_URL}
               target="_blank"
               rel="noreferrer"
@@ -108,7 +112,7 @@ export function InstagramSection() {
                 src="/home2.webp"
                 alt="Publication Instagram : poufs artisanaux"
                 fill
-                className="object-cover blur-0 transition duration-300 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
+                className="object-cover blur-0 transition duration-500 group-hover:blur-[2.2px] group-hover:scale-[1.03] group-focus-within:blur-[2.2px] group-focus-within:scale-[1.03]"
                 sizes={IG_FIXED_TILE_SIZES}
               />
               <div className="absolute inset-0 bg-black/0 transition duration-300 group-hover:bg-black/45 group-focus-within:bg-black/45" />
@@ -121,9 +125,9 @@ export function InstagramSection() {
                   Regarder le Reel
                 </p>
               </div>
-            </a>
-          </div>
-        </FadeUp>
+            </motion.a>
+          </Stagger>
+        </div>
       </div>
     </section>
   )

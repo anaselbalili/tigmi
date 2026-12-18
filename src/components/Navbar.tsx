@@ -18,14 +18,29 @@ const NAV_LINKS = [
 ]
 
 function Badge({ count, className }: { count: number; className: string }) {
-  if (count <= 0) return null
   return (
-    <span
-      className={`absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-inter text-[10px] font-bold leading-none text-white ${className}`}
-      aria-hidden
-    >
-      {count > 99 ? '99+' : count}
-    </span>
+    <AnimatePresence>
+      {count > 0 && (
+        <motion.span
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          exit={{ scale: 0, opacity: 0 }}
+          className="absolute right-0 top-0"
+          aria-hidden
+        >
+          {/* A new key on every change replays the "bump", so adding an item is felt in the header. */}
+          <motion.span
+            key={count}
+            initial={{ scale: 1 }}
+            animate={{ scale: [1, 1.4, 1] }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className={`flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-inter text-[10px] font-bold leading-none text-white ${className}`}
+          >
+            {count > 99 ? '99+' : count}
+          </motion.span>
+        </motion.span>
+      )}
+    </AnimatePresence>
   )
 }
 

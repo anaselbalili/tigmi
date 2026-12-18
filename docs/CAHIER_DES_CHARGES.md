@@ -110,13 +110,13 @@ Paiement en ligne (CMI / Stripe), comptes clients, back-office d'administration,
 
 | Élément | Choix |
 |---|---|
-| Framework | Next.js 16.2 (App Router, Turbopack), React 19.2, TypeScript 5 |
+| Framework | Next.js 16.5 (App Router, Turbopack), React 19.2, TypeScript 5 |
 | Style | Tailwind CSS v4 (tokens `tigmi-*`) |
 | État | Zustand (+ middleware `persist` pour panier et favoris) |
 | Animations | framer-motion |
 | Icônes | lucide-react |
-| Validation | Zod (à ajouter) |
-| E-mail | Resend (à ajouter, clé dans `.env.local`) |
+| Validation | Zod (schémas partagés client / serveur) |
+| E-mail | Resend (clé dans `.env.local`) |
 | Hébergement | Vercel |
 
 Modèle de données cible :
@@ -174,7 +174,7 @@ ou Prisma + PostgreSQL), comptes clients, suivi de commande, version anglaise / 
 | 18 | 🟡 ✅ | Miniature du panier = nom de catégorie au lieu de l'image | `CartItem.tsx` |
 | 19 | 🟡 ✅ | `.history/` (533 fichiers de l'historique local de VS Code) est versionné dans Git | racine |
 | 20 | ⚪ ✅ | `node_modules` installé sur un autre OS (binaire SWC macOS manquant) → `npm ci` requis | racine |
-| 21 | ⚪ | README par défaut de create-next-app | `README.md` |
+| 21 | ⚪ ✅ | README par défaut de create-next-app | `README.md` |
 | 22 | 🟠 ✅ | « L'Assise Majestueuse » (tabouret) s'affiche avec la photo d'une table en zellige (`product1`) | `heritageProducts.ts` |
 
 **Constat global** : le build de production **passe** (TypeScript OK, 5 routes générées).
@@ -190,3 +190,26 @@ la cohérence des données et des liens, et le poids des médias.
 - Sécurité : Next.js 16.5.3 (`npm audit` : 0 vulnérabilité), en-têtes CSP / HSTS / X-Frame-Options /
   Referrer-Policy / Permissions-Policy, API avec contrôle d'origine, taille et type de requête,
   validation Zod, prix recalculés côté serveur, honeypot et limite de requêtes.
+
+## 11. Compléments (18/12/2026)
+
+- **Prix** alignés sur le marché marocain (relevé de décembre 2026 : Artiland, Cascadia,
+  artisanat-et-decoration, Jumia, Hachkar), au niveau « pièce d'artisan / boutique » :
+
+  | Pièce | Prix | Repères relevés |
+  |---|---|---|
+  | L'Assise Majestueuse | 1 450 Dh | tabouret bois et cuir 950 Dh ; poufs brodés haut de gamme 1 500 – 2 500 Dh |
+  | L'Assise Impériale — Édition Atlas | 1 300 Dh | prix de la maquette, dans la fourchette du marché |
+  | Assise Signature | 1 350 Dh | même fourchette |
+  | Tabouret Nomade (pliant) | 690 Dh | 200 – 450 Dh (simples) à 950 Dh (artisanal) |
+  | Guéridon Azur (zellige) | 1 890 Dh | tables d'appoint en zellige neuves 1 500 – 2 500 Dh |
+  | Lanterne Éclat Aura (48 cm) | 1 150 Dh | lanterne en cuivre ciselé de 50 cm : 1 200 Dh |
+  | Besace Héritage | 690 Dh | 180 – 600 Dh (Jumia) ; 80 – 180 € en boutique artisanale |
+
+  Les prix en euros sont calculés (`MAD_PER_EUR = 11`, cours de référence de décembre 2026).
+- **Contact** : formulaire (`/api/contact`, mêmes protections que la commande).
+- **Boutique** : tri par prix, grille animée au filtrage et au tri.
+- **Fiche produit** : galerie à balayer (flèches, clavier, glisser), prix indicatif en euros.
+- **Animations** : révélation « rideau » des grandes images, parallaxe de la bannière artisan,
+  apparition en cascade du mur Instagram, compteur du panier animé, micro-interactions.
+- **README** de portfolio.

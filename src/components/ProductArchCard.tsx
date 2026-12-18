@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { Heart, ShoppingCart } from 'lucide-react'
 import type { Product } from '@/types'
 import { useCartStore } from '@/lib/cartStore'
@@ -23,19 +24,27 @@ export function ProductArchCard({ product }: { product: Product }) {
             src={product.images[0]}
             alt=""
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
             sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 90vw"
           />
         </Link>
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.8 }}
           onClick={() => toggleFavorite(product.id)}
           aria-pressed={isFavorite}
           aria-label={isFavorite ? `Retirer ${product.name} des favoris` : `Ajouter ${product.name} aux favoris`}
           className="absolute bottom-7 right-8 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#582913] shadow-sm transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22]"
         >
-          <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
-        </button>
+          <motion.span
+            key={String(isFavorite)}
+            initial={{ scale: isFavorite ? 0.4 : 1 }}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+          >
+            <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} className={isFavorite ? 'text-[#9D1A2A]' : ''} />
+          </motion.span>
+        </motion.button>
       </div>
 
       <div className="flex flex-1 flex-col px-5 pb-6 text-center">
@@ -53,8 +62,9 @@ export function ProductArchCard({ product }: { product: Product }) {
           >
             Explorer la pièce
           </Link>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.85 }}
             onClick={() => {
               addItem(product)
               openDrawer()
@@ -63,7 +73,7 @@ export function ProductArchCard({ product }: { product: Product }) {
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D28C64] text-[#944C22] transition-colors hover:bg-[#944C22] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22]"
           >
             <ShoppingCart size={16} />
-          </button>
+          </motion.button>
         </div>
       </div>
     </article>

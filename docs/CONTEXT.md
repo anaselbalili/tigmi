@@ -73,11 +73,17 @@ Tailwind v4 theme lives in `globals.css` (`@theme inline`), including the `tigmi
   X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP; `poweredByHeader: false`; API `no-store`.
 - Zod is imported from `@/lib/zod` (jitless, so it never probes `new Function` against the CSP).
 - API guards in `lib/http.ts`: same-origin check, JSON content-type, body size cap; `lib/rateLimit.ts` (in-memory).
+- Contact form: `lib/contact.ts` (schema shared with `components/ContactForm.tsx`) → `/api/contact`.
+  `notifyOwner()` and `saveLocally()` in `lib/orderDelivery.ts` are shared by contact and newsletter.
+- Prices: `priceMAD` in `lib/products.ts` (market survey, see spec §11); `priceEUR` is derived from `MAD_PER_EUR`.
 - `/.orders/` (dev order copies, personal data) and `.env*` are git-ignored; `.env.example` is tracked.
 
 ## Motion & overlays
 - Above-the-fold entrances are CSS (`.animate-enter`, `FadeUpHero`, `app/template.tsx`) so content paints without
   waiting for JS (LCP). Below the fold: framer-motion `FadeUp`/`ScaleFade` (whileInView).
+- `Reveal.tsx` also has `ImageReveal` (clip-path curtain + zoom settle; `radius` prop) and `Stagger`/`StaggerItem`/
+  `staggerItem` (children revealed in sequence). A section using `motion.*` directly must be `'use client'`.
+- Careful with `aspect-*` + `min-h-*` together: the min height widens the box (caused a 614 px overflow on phones).
 - Overlays (cart drawer, mobile menu, order modal) use `components/useDialog.ts`: Esc, focus trap, focus restore,
   scroll lock via `lockScroll()` from `SmoothScroll.tsx` (Lenis). `MotionConfig reducedMotion="user"`.
 
