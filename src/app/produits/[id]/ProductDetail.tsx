@@ -7,6 +7,7 @@ import { Check, ChevronLeft, ChevronRight, Hammer, Heart, MessageCircle, Minus, 
 import type { Product } from '@/types'
 import { OrderModal } from '@/components/OrderModal'
 import { cartLineId, MAX_QUANTITY, useCartStore } from '@/lib/cartStore'
+import { ORDER_COPY } from '@/lib/orderMode'
 import { formatMAD } from '@/lib/products'
 
 /** Interactive part of the product page: gallery, options, cart and order actions. */
@@ -143,9 +144,12 @@ export function ProductDetail({ product }: { product: Product }) {
               </a>
             )}
           </div>
-          <p className="flex items-baseline gap-3">
+          <p className="flex flex-wrap items-baseline gap-3">
             <span className="font-inter text-3xl font-semibold text-[#C16C2F]">{formatMAD(product.priceMAD)}</span>
             <span className="font-inter text-sm text-[#7A5C4A]">≈ {product.priceEUR}&nbsp;€</span>
+            {ORDER_COPY.badge && (
+              <span className="self-center rounded-full bg-[#F3EEE7] px-3 py-1 font-inter text-xs font-medium text-[#582913]">{ORDER_COPY.badge}</span>
+            )}
           </p>
           <p className="font-inter text-base leading-relaxed text-[#3E2B22]">{product.description}</p>
           <ul className="space-y-1.5">
@@ -241,7 +245,7 @@ export function ProductDetail({ product }: { product: Product }) {
               onClick={() => setIsOrderOpen(true)}
               className="min-w-[180px] flex-1 rounded-full border border-[#944C22] px-6 py-3.5 font-inter text-base font-medium text-[#944C22] transition-colors hover:bg-[#944C22] hover:text-white"
             >
-              Commander maintenant
+              {ORDER_COPY.productCta}
             </button>
             <motion.button
               type="button"
@@ -264,7 +268,7 @@ export function ProductDetail({ product }: { product: Product }) {
             </li>
             <li className="flex items-start gap-2">
               <MessageCircle size={16} className="mt-0.5 shrink-0 text-[#944C22]" aria-hidden />
-              Aucun paiement en ligne : l&apos;atelier vous recontacte pour confirmer
+              {ORDER_COPY.productNote}
             </li>
           </ul>
 

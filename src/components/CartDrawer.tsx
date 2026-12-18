@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ShoppingBag, X } from 'lucide-react'
 import { useCartStore } from '@/lib/cartStore'
+import { ORDER_COPY } from '@/lib/orderMode'
 import { formatMAD } from '@/lib/products'
 import { CartItem } from './CartItem'
 import { useDialog } from './useDialog'
@@ -110,7 +111,7 @@ export function CartDrawer({ onOrderClick }: { onOrderClick?: () => void }) {
                       {formatMAD(totalMAD)}
                     </motion.span>
                   </div>
-                  <p className="text-xs text-tigmi-stone">Livraison confirmée avec vous après la commande.</p>
+                  <p className="text-xs text-tigmi-stone">{ORDER_COPY.cartNote}</p>
                   <button
                     type="button"
                     onClick={() => {
@@ -119,7 +120,7 @@ export function CartDrawer({ onOrderClick }: { onOrderClick?: () => void }) {
                     }}
                     className="w-full rounded-full bg-[#944C22] py-3 font-inter font-semibold text-white transition hover:opacity-90 active:scale-[0.99]"
                   >
-                    Commander
+                    {ORDER_COPY.cta}
                   </button>
                   <Link
                     href="/panier"

@@ -6,6 +6,7 @@ import { ShoppingBag } from 'lucide-react'
 import { CartItem } from '@/components/CartItem'
 import { OrderModal } from '@/components/OrderModal'
 import { useCartStore } from '@/lib/cartStore'
+import { ORDER_COPY } from '@/lib/orderMode'
 import { formatMAD } from '@/lib/products'
 
 export function CartView() {
@@ -20,7 +21,7 @@ export function CartView() {
       <div className="mx-auto max-w-6xl px-4 lg:px-6">
         <h1 className="font-cormorant-force text-4xl font-semibold text-[#582913] md:text-5xl">Votre panier</h1>
         <p className="mt-2 font-inter text-[#7A5C4A]">
-          {items.length ? `${totalItems} article${totalItems > 1 ? 's' : ''}` : 'Vérifiez vos pièces avant de commander.'}
+          {items.length ? `${totalItems} article${totalItems > 1 ? 's' : ''}` : 'Choisissez vos pièces dans la boutique.'}
         </p>
 
         {items.length === 0 ? (
@@ -60,14 +61,14 @@ export function CartView() {
                 </div>
               </dl>
               <p className="font-inter text-xs text-[#7A5C4A]">
-                Pas de paiement en ligne : nous vous contactons sous 24 h pour confirmer la commande et la livraison.
+                {ORDER_COPY.cartNote}
               </p>
               <button
                 type="button"
                 onClick={() => setIsOrderOpen(true)}
                 className="w-full rounded-full bg-[#944C22] py-3 font-inter font-semibold text-white transition-opacity hover:opacity-90"
               >
-                Commander
+                {ORDER_COPY.cta}
               </button>
               <Link
                 href="/boutique"

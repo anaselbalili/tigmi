@@ -7,6 +7,7 @@ import { CheckCircle, Copy, Loader2, MessageCircle, X } from 'lucide-react'
 import type { CartItem } from '@/types'
 import type { OrderResponse } from '@/app/api/order/route'
 import { customerSchema, type Customer } from '@/lib/order'
+import { ORDER_COPY } from '@/lib/orderMode'
 import { formatMAD } from '@/lib/products'
 import { useDialog } from '@/components/useDialog'
 
@@ -152,9 +153,9 @@ function OrderModalContent({ onClose, cartItems, onSuccess }: Omit<OrderModalPro
         <div className="flex items-center justify-between bg-tigmi-dark px-5 py-4 text-tigmi-gold sm:px-6">
           <div>
             <h2 id={`${formId}-title`} className="font-garamond text-2xl font-semibold">
-              {placed ? 'Commande envoyée' : 'Finaliser la commande'}
+              {placed ? ORDER_COPY.sentTitle : ORDER_COPY.modalTitle}
             </h2>
-            <p className="mt-0.5 font-inter text-xs text-tigmi-sand/80">Sans paiement en ligne · confirmation sous 24 h</p>
+            <p className="mt-0.5 font-inter text-xs text-tigmi-sand/80">{ORDER_COPY.modalNote}</p>
           </div>
           <button type="button" onClick={onClose} className="rounded-md p-1 transition-colors hover:text-white" aria-label="Fermer">
             <X size={24} />
@@ -170,12 +171,12 @@ function OrderModalContent({ onClose, cartItems, onSuccess }: Omit<OrderModalPro
               <h3 className="font-garamond text-3xl font-semibold text-tigmi-dark">
                 {placed.needsWhatsApp ? 'Plus qu’une étape' : 'Merci, c’est noté !'}
               </h3>
-              <p className="mt-3 font-inter text-sm text-tigmi-stone">Votre numéro de commande</p>
+              <p className="mt-3 font-inter text-sm text-tigmi-stone">{ORDER_COPY.numberLabel}</p>
               <button
                 type="button"
                 onClick={copyOrderId}
                 className="mt-1 inline-flex items-center gap-2 rounded-full border border-tigmi-border px-4 py-1.5 font-mono text-lg font-semibold tracking-wide text-[#944C22] hover:border-[#944C22]"
-                aria-label={`Copier le numéro de commande ${placed.orderId}`}
+                aria-label={`Copier le numéro ${placed.orderId}`}
               >
                 {placed.orderId} <Copy size={15} aria-hidden />
               </button>
@@ -183,8 +184,8 @@ function OrderModalContent({ onClose, cartItems, onSuccess }: Omit<OrderModalPro
 
               <p className="mt-4 max-w-md font-inter text-[15px] leading-relaxed text-[#3E2B22]">
                 {placed.needsWhatsApp
-                  ? 'Envoyez-nous le récapitulatif sur WhatsApp pour que l’atelier reçoive votre commande. Le message est déjà rédigé.'
-                  : `Nous vous contactons sous 24 h sur WhatsApp pour confirmer la commande (${formatMAD(placed.totalMAD)}) et la livraison.`}
+                  ? `Envoyez-nous le récapitulatif sur WhatsApp pour que l’atelier reçoive votre ${ORDER_COPY.noun}. Le message est déjà rédigé.`
+                  : ORDER_COPY.sentText}
               </p>
               {placed.customerEmailed && (
                 <p className="mt-2 font-inter text-sm text-tigmi-stone">Un récapitulatif a été envoyé à {values.email}.</p>
@@ -289,7 +290,7 @@ function OrderModalContent({ onClose, cartItems, onSuccess }: Omit<OrderModalPro
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#944C22] px-6 py-3 font-inter font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
                   >
                     {isSubmitting && <Loader2 size={18} className="animate-spin" aria-hidden />}
-                    {isSubmitting ? 'Envoi en cours…' : 'Envoyer ma commande'}
+                    {isSubmitting ? 'Envoi en cours…' : ORDER_COPY.submit}
                   </button>
                 </div>
               </form>
@@ -319,7 +320,7 @@ function OrderModalContent({ onClose, cartItems, onSuccess }: Omit<OrderModalPro
                   <span className="font-semibold text-[#C16C2F]">{formatMAD(totalMAD)}</span>
                 </div>
                 <p className="mt-3 font-inter text-xs leading-relaxed text-tigmi-stone">
-                  Livraison et paiement (à la livraison ou par virement) confirmés avec vous avant toute expédition.
+                  {ORDER_COPY.summaryNote}
                 </p>
               </aside>
             </div>

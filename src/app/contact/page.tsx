@@ -95,7 +95,7 @@ export default function ContactPage() {
         </div>
 
         <p className="mt-10 text-center font-inter text-sm text-[#7A5C4A]">
-          Envie de commander directement ?{' '}
+          Une pièce vous plaît déjà ?{' '}
           <Link href="/boutique" className="font-medium text-[#944C22] underline-offset-4 hover:underline">
             Parcourez la boutique
           </Link>

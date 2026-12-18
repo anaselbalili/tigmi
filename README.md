@@ -13,6 +13,9 @@ The interface is in French; prices are in Moroccan dirhams (with an approximate 
   similar pieces, statically generated with per-product SEO metadata and structured data.
 - **Cart** (drawer + `/panier`) and **favourites** (`/favoris`): saved in the browser, synced across tabs,
   one line per product and colour.
+- **Reservation mode** (`RESERVATION_MODE` in `src/lib/orderMode.ts`): customers reserve a piece for free and are told
+  when it is ready. Set it to `false` to go back to regular orders.
+- **Private page** (`/admin`): demand per piece and colour, follow-up status, pre-written WhatsApp / e-mail messages.
 - **Order request**: validated form, order number (`TG-YYMMDD-XXXX`), e-mail to the shop and acknowledgement
   to the customer through [Resend](https://resend.com), optional pre-filled WhatsApp message.
 - **Contact form** and **newsletter** sign-up, delivered by e-mail as well.
@@ -31,7 +34,7 @@ The interface is in French; prices are in Moroccan dirhams (with an approximate 
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-motion · Lenis · Zustand · Zod ·
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · framer-motion · Lenis · Zustand · Zod · PostgreSQL ·
 lucide-react
 
 ## Getting started
@@ -42,11 +45,14 @@ cp .env.example .env.local   # optional: fill in the Resend settings to receive 
 npm run dev                  # http://localhost:3000
 ```
 
-Without e-mail settings, in development, orders, contact messages and newsletter sign-ups are written to
-`.orders/` (git-ignored) so every flow can be tried end to end. In production they need the Resend settings.
+Without database or e-mail settings, in development, orders, contact messages and newsletter sign-ups are written to
+`.orders/` (git-ignored) so every flow can be tried end to end. In production, reservations need a
+database (or Resend); contact and newsletter need Resend.
 
 | Variable | Purpose |
 |---|---|
+| `DATABASE_URL` | PostgreSQL database for reservations (tables are created automatically) |
+| `ADMIN_PASSWORD` | Password of `/admin`, 12 characters minimum |
 | `RESEND_API_KEY` | Resend API key |
 | `ORDER_EMAIL_TO` | Inbox that receives orders and messages |
 | `ORDER_EMAIL_FROM` | Sender, e.g. `TIGMI <commandes@your-domain>` (domain verified in Resend) |

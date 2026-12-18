@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { newOrderId, orderRequestSchema, priceLines } from '@/lib/order'
 import { deliverOrder, whatsappUrl, type PlacedOrder } from '@/lib/orderDelivery'
+import { databaseConfigured, saveReservation } from '@/lib/reservations'
 import { rateLimit } from '@/lib/rateLimit'
 import { clientIp, isSameOrigin, readJson } from '@/lib/http'
 
@@ -42,14 +43,23 @@ export async function POST(request: Request) {
   if ('error' in priced) return fail(422, priced.error)
 
   const order: PlacedOrder = { id, createdAt: new Date().toISOString(), customer, ...priced }
-  const delivery = await deliverOrder(order)
+  let saved = false
+  if (databaseConfigured()) {
+    try {
+      await saveReservation(order)
+      saved = true
+    } catch (error) {
+      console.error(`[order ${id}] not saved in the database`, error)
+    }
+  }
+  const delivery = await deliverOrder(order, saved)
   const waUrl = whatsappUrl(order)
 
   // Never tell a customer the order went through when nobody will receive it.
-  if (!delivery.ownerNotified && !delivery.savedLocally) {
+  if (!saved && !delivery.ownerNotified && !delivery.savedLocally) {
     if (!waUrl) {
       console.error(`[order ${id}] no delivery channel available`)
-      return fail(503, 'La commande en ligne est momentanément indisponible. Écrivez-nous sur Instagram, nous vous répondons vite.')
+      return fail(503, 'Le service est momentanément indisponible. Écrivez-nous sur Instagram, nous vous répondons vite.')
     }
     return NextResponse.json<OrderResponse>({
       ok: true,

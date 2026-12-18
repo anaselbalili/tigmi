@@ -3,7 +3,7 @@
  *
  * 1. E-mail through Resend's HTTP API when RESEND_API_KEY + ORDER_EMAIL_TO are set
  *    (owner notification, plus an acknowledgement to the customer when the sender domain allows it).
- * 2. In development, without e-mail settings, the order is saved to `.orders/<id>.json`
+ * 2. In development, without database or e-mail settings, the order is saved to `.orders/<id>.json`
  *    so the flow can be tested end to end.
  * 3. A pre-filled WhatsApp link (when SITE.whatsapp is set) is always offered to the customer.
  */
@@ -11,6 +11,7 @@
 import { appendFile, mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Customer, PricedLine } from '@/lib/order'
+import { ORDER_COPY } from '@/lib/orderMode'
 import { formatMAD } from '@/lib/products'
 import { SITE } from '@/lib/site'
 
@@ -23,6 +24,8 @@ export type PlacedOrder = {
   totalEUR: number
 }
 
+const NOUN = ORDER_COPY.noun[0].toUpperCase() + ORDER_COPY.noun.slice(1)
+
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
@@ -32,7 +35,7 @@ const lineLabel = (line: PricedLine) =>
 export function orderText(order: PlacedOrder) {
   const c = order.customer
   return [
-    `Commande ${order.id}`,
+    `${NOUN} ${order.id}`,
     '',
     ...order.lines.map((l) => `• ${lineLabel(l)} — ${formatMAD(l.lineTotalMAD)}`),
     `Total : ${formatMAD(order.totalMAD)}`,
@@ -56,13 +59,13 @@ function orderHtml(order: PlacedOrder, intro: string) {
     .join('')
   const c = order.customer
   return `<div style="font-family:Arial,sans-serif;color:#2D211D;max-width:560px">
-  <h2 style="color:#944C22;margin:0 0 8px">TIGMI — commande ${order.id}</h2>
+  <h2 style="color:#944C22;margin:0 0 8px">TIGMI — ${ORDER_COPY.noun} ${order.id}</h2>
   <p>${escapeHtml(intro)}</p>
   <table style="width:100%;border-collapse:collapse;border-top:1px solid #E6B79C;border-bottom:1px solid #E6B79C">${rows}
   <tr><td style="padding:8px 0;font-weight:bold">Total</td><td style="padding:8px 0;text-align:right;font-weight:bold">${formatMAD(order.totalMAD)}</td></tr></table>
   <p style="margin-top:16px;line-height:1.6">${escapeHtml(c.fullName)}<br>${escapeHtml(c.email)}<br>WhatsApp : ${escapeHtml(c.whatsapp)}<br>${escapeHtml(c.city)}, ${escapeHtml(c.country)}</p>
   ${c.specialRequests ? `<p><strong>Demandes :</strong> ${escapeHtml(c.specialRequests)}</p>` : ''}
-  <p style="color:#7A5C4A;font-size:13px">Paiement à la livraison ou par virement, confirmé avec vous par l'équipe TIGMI.</p>
+  <p style="color:#7A5C4A;font-size:13px">${ORDER_COPY.emailFooter}</p>
 </div>`
 }
 
@@ -113,13 +116,13 @@ export async function saveLocally(file: string, entry: unknown) {
 
 export function whatsappUrl(order: PlacedOrder) {
   if (!SITE.whatsapp) return undefined
-  const message = `Bonjour TIGMI, je viens de passer la commande ${order.id} :\n\n${orderText(order)}`
+  const message = `Bonjour TIGMI, voici ma ${ORDER_COPY.noun} ${order.id} :\n\n${orderText(order)}`
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
 export type DeliveryResult = { ownerNotified: boolean; customerEmailed: boolean; savedLocally: boolean }
 
-export async function deliverOrder(order: PlacedOrder): Promise<DeliveryResult> {
+export async function deliverOrder(order: PlacedOrder, savedInDatabase = false): Promise<DeliveryResult> {
   const result: DeliveryResult = { ownerNotified: false, customerEmailed: false, savedLocally: false }
   const text = orderText(order)
 
@@ -127,8 +130,8 @@ export async function deliverOrder(order: PlacedOrder): Promise<DeliveryResult> 
     try {
       await sendEmail(
         process.env.ORDER_EMAIL_TO!,
-        `Nouvelle commande ${order.id} — ${formatMAD(order.totalMAD)}`,
-        orderHtml(order, 'Nouvelle commande reçue sur le site.'),
+        `Nouvelle ${ORDER_COPY.noun} ${order.id} — ${formatMAD(order.totalMAD)}`,
+        orderHtml(order, `Nouvelle ${ORDER_COPY.noun} reçue sur le site.`),
         text,
         order.customer.email
       )
@@ -141,8 +144,8 @@ export async function deliverOrder(order: PlacedOrder): Promise<DeliveryResult> 
       try {
         await sendEmail(
           order.customer.email,
-          `TIGMI — votre commande ${order.id}`,
-          orderHtml(order, `Merci ${order.customer.fullName} ! Nous avons bien reçu votre commande et vous contactons sous 24 h pour la confirmer.`),
+          `TIGMI — votre ${ORDER_COPY.noun} ${order.id}`,
+          orderHtml(order, ORDER_COPY.emailIntro),
           text
         )
         result.customerEmailed = true
@@ -152,7 +155,7 @@ export async function deliverOrder(order: PlacedOrder): Promise<DeliveryResult> 
     }
   }
 
-  if (!result.ownerNotified && process.env.NODE_ENV !== 'production') {
+  if (!savedInDatabase && !result.ownerNotified && process.env.NODE_ENV !== 'production') {
     const dir = path.join(process.cwd(), '.orders')
     await mkdir(dir, { recursive: true })
     await writeFile(path.join(dir, `${order.id}.json`), JSON.stringify(order, null, 2))

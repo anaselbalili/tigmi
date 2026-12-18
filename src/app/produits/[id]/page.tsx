@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import { ProductArchCard } from '@/components/ProductArchCard'
 import { FadeUp } from '@/components/Reveal'
 import { CATEGORIES, getProduct, getSimilarProducts, PRODUCTS } from '@/lib/products'
+import { RESERVATION_MODE } from '@/lib/orderMode'
 import { SITE } from '@/lib/site'
 import { ProductDetail } from './ProductDetail'
 
@@ -48,7 +49,7 @@ export default async function ProductPage({ params }: Props) {
       '@type': 'Offer',
       price: product.priceMAD,
       priceCurrency: 'MAD',
-      availability: 'https://schema.org/MadeToOrder',
+      availability: RESERVATION_MODE ? 'https://schema.org/PreOrder' : 'https://schema.org/MadeToOrder',
       url: `${SITE.url}/produits/${product.id}`,
     },
   }

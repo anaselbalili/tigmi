@@ -213,3 +213,12 @@ la cohérence des données et des liens, et le poids des médias.
 - **Animations** : révélation « rideau » des grandes images, parallaxe de la bannière artisan,
   apparition en cascade du mur Instagram, compteur du panier animé, micro-interactions.
 - **README** de portfolio.
+
+## 12. Réservations (19/12/2026)
+
+- Le site prend des **réservations** gratuites tant que les pièces ne sont pas disponibles
+  (`RESERVATION_MODE` dans `src/lib/orderMode.ts` ; `false` = retour aux commandes).
+- Réservations enregistrées dans PostgreSQL ; statut par pièce : en attente, prévenu, confirmé, annulé.
+- Page privée `/admin` : demande par pièce et par couleur, messages WhatsApp et e-mail déjà rédigés,
+  suppression d'une réservation et des coordonnées associées.
+- Reste à faire : base de données en ligne, alerte e-mail au gérant (Resend), suivi côté client.

@@ -73,6 +73,10 @@ Tailwind v4 theme lives in `globals.css` (`@theme inline`), including the `tigmi
   X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP; `poweredByHeader: false`; API `no-store`.
 - Zod is imported from `@/lib/zod` (jitless, so it never probes `new Function` against the CSP).
 - API guards in `lib/http.ts`: same-origin check, JSON content-type, body size cap; `lib/rateLimit.ts` (in-memory).
+- Reservations: `lib/reservations.ts` (postgres.js, tables auto-created), labels in `lib/orderMode.ts`, saved by
+  `/api/order`. `/admin` uses `lib/adminAuth.ts` (signed, HttpOnly cookie limited to `/admin`); every Server Action
+  in `app/admin/actions.ts` must call `requireAdmin()`. "Prévenir" opens a link and marks the line on click:
+  the site cannot know whether the message was really sent.
 - Contact form: `lib/contact.ts` (schema shared with `components/ContactForm.tsx`) → `/api/contact`.
   `notifyOwner()` and `saveLocally()` in `lib/orderDelivery.ts` are shared by contact and newsletter.
 - Prices: `priceMAD` in `lib/products.ts` (market survey, see spec §11); `priceEUR` is derived from `MAD_PER_EUR`.
