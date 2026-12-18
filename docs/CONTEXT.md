@@ -32,45 +32,43 @@ npm run lint      # clean (Lot 0, 2026-12-03)
 ```
 src/
   app/
-    layout.tsx              root layout, fonts (Cormorant, Inter, Prata, Playfair), pattern bg
-    LayoutClient.tsx        Navbar + CartDrawer + OrderModal (client)
-    page.tsx                home: stacks the *Section.tsx components below
-    HeroSection, AboutSection(#our-story), HarmonySection(#section-harmonie, 4 linked material circles),
-    ArtisantSection(#artisant, video modal),
-    CategoriesSection(#categories), HeritageCollectionSection(#heritage-collection),
-    ExperienceTigmiSection(#experience-tigmi, testimonial carousel; data in lib/testimonials.ts, placeholders),
-    InstagramSection, Footer(#footer)
-    -- disabled in page.tsx: FavoritesSection, FeaturedProducts, WhyUs, Testimonials, Newsletter(#contact)
-    product-pages/page.tsx  catalogue (4 collections × 4 cards, hardcoded)
-    produits/[id]/page.tsx  product detail (client component, reads HERITAGE_ITEMS)
-    cart-page.tsx           NOT a route (orphan file)
-    api/order/route.ts      POST: only console.logs the payload
-  components/  Button, CartDrawer, CartItem, Navbar, OrderModal, ProductCard, Reveal (animations)
+    layout.tsx              root layout (lang="fr", fonts, pattern bg, title template "%s | TIGMI")
+    LayoutClient.tsx        Navbar + main + Footer + CartDrawer + OrderModal (client)
+    page.tsx                home: HeroSection, AboutSection(#our-story), HarmonySection, ArtisantSection(#artisant),
+                            CategoriesSection(#categories), HeritageCollectionSection, ExperienceTigmiSection, InstagramSection
+    boutique/page.tsx       shop, server component, filter via ?categorie=mobilier|decoration|luminaire|maroquinerie
+    produits/[id]/          page.tsx (SSG via generateStaticParams, dynamicParams=false, metadata)
+                            + ProductDetail.tsx (client: gallery, qty, colour, add to cart, order)
+    panier/  favoris/       cart and favourites pages (client views)
+    contact/page.tsx        channels from lib/site.ts (email/WhatsApp hidden until filled in)
+    not-found.tsx           French 404
+    api/order/route.ts      POST: only console.logs the payload (Lot 2)
+  components/  Navbar, Footer, CartDrawer, CartItem, OrderModal, ProductArchCard (shared card), Button, Reveal
   lib/
-    cartStore.ts            Zustand: cart (in-memory only) + favorites (localStorage 'tigmi-favorites')
-    heritageProducts.ts     the 4 real products (heritage-1..4), FR copy, images /product1-4.svg
-    data.ts                 6 legacy EN demo products, images missing: only used by FavoritesSection
-  types/index.ts            Product, CartItem, OrderFormData, CartStore
-public/                     ~11 MB (harmonie/ and experience/ hold transparent cut-outs): photos are WebP (2x display size), v1F.mp4 is 720p (9.5 MB).
-                            Figma exports with embedded bitmaps must be converted to WebP, never committed as .svg
+    products.ts             SINGLE SOURCE of products + CATEGORIES + helpers (getProduct, formatMAD...)
+    cartStore.ts            Zustand: cart lines keyed by product+colour (in memory, Lot 2 = persist) + favourites (localStorage)
+    site.ts                 contact details (TODO: real email / WhatsApp)
+    testimonials.ts         home carousel reviews (placeholders)
+next.config.ts              308 redirect /product-pages -> /boutique
 ```
 
 ## Design tokens
 Brown `#944C22`, dark brown `#582913`, burgundy `#9D1A2A`, sand `#FAF8F5`, border `#E6B79C`,
 footer `#231812`, accent `#D9773E`. Arch cards: `rounded-t-[220px] rounded-b-[22px]`.
-Tailwind v4 theme lives in `globals.css` (`@theme inline`); `tailwind.config.ts` is legacy v3-style.
+Tailwind v4 theme lives in `globals.css` (`@theme inline`), including the `tigmi-*` brand colours (the old v3 `tailwind.config.ts` was never read and has been removed). Breakpoints checked: 320, 375, 768, 1024, 1280, 1440.
 
 ## Conventions / decisions
 - UI language: **French** (fix the leftover English in cart and order flows).
 - Prices in MAD (EUR secondary). Server must recompute totals from product IDs.
-- One product source of truth (merge `data.ts` into `heritageProducts.ts` → `lib/products.ts`).
+- One product source of truth: `lib/products.ts`. Product id = URL slug.
 - Nav links must be absolute (`/#our-story`) so they work from every page.
 
 ## Known issues (top)
-See §9 of the cahier des charges for all 21. The blocking ones:
-1. Orders go nowhere (`console.log`), yet the UI tells the customer it was e-mailed.
-2. Dead links (Hero CTA, Favoris, Contact); `/panier` doesn't exist; cart not persisted.
+See §9 of the cahier des charges. Left after Lot 1:
+1. Orders go nowhere (`console.log`), yet the UI says the details were e-mailed; server trusts client totals.
+2. Cart is not persisted across reloads; order modal still in English; footer newsletter is a dead form.
+3. Placeholder content to replace: product prices/specs/reviews, testimonials, contact email/WhatsApp.
 
 ## Roadmap
-Lot 0 cleanup ✅ → Lot 1 data & navigation → Lot 2 cart & real order delivery →
+Lot 0 cleanup ✅ → Lot 1 data & navigation ✅ → Lot 2 cart & real order delivery →
 Lot 3 polish (FR, responsive, a11y, SEO) → Lot 4 Vercel deploy + portfolio README.

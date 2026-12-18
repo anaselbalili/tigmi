@@ -5,19 +5,27 @@
  * Full-width hero with headline, subtitle, CTA buttons, and decorative pattern
  */
 
+import { useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FadeUp, FadeUpHero } from '@/components/Reveal'
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  // Gentle parallax: the arch photo drifts slower than the page and the badge turns as you scroll.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
+  const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, 90])
+
   return (
-    <section className="bg-tigmi-dark text-tigmi-sand pt-[92px] pb-14 md:pt-[96px] md:pb-16 lg:pt-[100px] lg:pb-20">
+    <section ref={sectionRef} className="pt-[92px] pb-14 md:pt-[96px] md:pb-16 lg:pt-[100px] lg:pb-20">
       <div className="mx-auto w-full max-w-[100rem] px-3 sm:px-4 lg:px-4">
         {/* Mobile: stacked; md+: text flush left, image flush right — space only between columns */}
-        <div className="flex w-full flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-0">
+        <div className="flex w-full flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-14 lg:gap-20">
           {/* Left — aligned to start */}
-          <div className="min-w-0 space-y-6 md:max-w-2xl lg:max-w-4xl shrink-0">
+          <div className="min-w-0 flex-1 space-y-6 lg:max-w-4xl">
             <FadeUpHero delay={0}>
               <h4
                 className="text-[24px] text-[#A21F2A]"
@@ -30,7 +38,7 @@ export function HeroSection() {
               </h4>
             </FadeUpHero>
             <FadeUpHero delay={0.07}>
-              <h1 className="font-playfair text-[clamp(1.875rem,9vw,86px)] font-bold leading-[1.08] text-[#944C22]">
+              <h1 className="font-playfair text-[clamp(1.875rem,7.5vw,86px)] md:text-[clamp(2.5rem,5.6vw,86px)] font-bold leading-[1.08] text-[#944C22]">
                 Là où tradition rencontre
                 <span className="text-[#582913]"> modernité</span>
               </h1>
@@ -46,7 +54,7 @@ export function HeroSection() {
             {/* CTA Button */}
             <FadeUpHero delay={0.21} className="pt-4">
               <Link
-                href="/product-pages"
+                href="/boutique"
                 className="group inline-flex items-center gap-4 rounded-full bg-[#944C22] py-3 pl-8 pr-3 font-garamond text-lg text-white transition-all hover:shadow-lg hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] focus-visible:ring-offset-2"
               >
                 Découvrez notre collection
@@ -58,13 +66,13 @@ export function HeroSection() {
             <FadeUpHero delay={0.28}>
               <a
                 href="#experience-tigmi"
-                className="flex max-w-[706px] flex-col gap-5 rounded-[20px] border border-[#944C22] bg-white p-4 transition-shadow hover:shadow-lg sm:flex-row sm:items-center sm:p-6"
+                className="flex max-w-[706px] flex-col gap-5 rounded-[20px] border border-[#944C22] bg-white p-4 transition-shadow hover:shadow-lg sm:flex-row sm:items-center sm:p-6 md:flex-col md:items-stretch lg:flex-row lg:items-center"
               >
-                <div className="relative h-[153px] w-full shrink-0 overflow-hidden rounded-[14px] sm:w-[290px]">
+                <div className="relative h-[153px] w-full shrink-0 overflow-hidden rounded-[14px] sm:w-[240px] md:w-full lg:w-[220px] xl:w-[290px]">
                   <Image
                     src="/homereview.webp"
                     fill
-                    sizes="(min-width: 640px) 290px, 90vw"
+                    sizes="(min-width: 1280px) 290px, (min-width: 1024px) 220px, (min-width: 768px) 40vw, 90vw"
                     alt="Poufs en cuir marocains alignés dans une ruelle"
                     className="object-cover"
                   />
@@ -90,34 +98,41 @@ export function HeroSection() {
           </div>
 
           {/* Right — ~423×623 per design; photo arch-clipped, flush to inner right edge; small inset top/bottom/left */}
-          <FadeUpHero delay={0.12} className="relative hidden h-[622px] w-[423px] shrink-0 overflow-visible md:block">
+          <FadeUpHero delay={0.12} className="relative hidden h-[460px] w-[300px] shrink-0 overflow-visible md:block lg:h-[540px] lg:w-[360px] xl:h-[622px] xl:w-[423px]">
             <div className="relative h-full w-full overflow-hidden rounded-t-[900px] rounded-b-3xl border border-[#944C22]">
               <div className="absolute bottom-3 left-4 right-0 top-3 z-0">
                 <div className="relative h-full w-full min-h-0 overflow-hidden rounded-t-[999px] rounded-b-3xl">
+                  <motion.div className="absolute inset-0 scale-[1.15]" style={{ y: photoY }}>
                   <Image
                     src="/home2.webp"
                     alt="Poufs et artisanat marocain"
                     fill
-                    sizes="423px"
+                    sizes="(min-width: 1280px) 423px, 360px"
                     className="object-cover object-bottom-right"
                     priority
                   />
+                  </motion.div>
                 </div>
               </div>
             </div>
+            <motion.div
+              aria-hidden
+              style={{ rotate: badgeRotate }}
+              className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+            >
             <Image
               src="/homeicon.svg"
               alt=""
               width={182}
               height={182}
-              className="pointer-events-none absolute left-3 top-1/2 z-10 h-[181.73px] w-[181.73px] -translate-x-1/2 -translate-y-1/2 select-none"
-              aria-hidden
+              className="h-[110px] w-[110px] select-none lg:h-[140px] lg:w-[140px] xl:h-[181.73px] xl:w-[181.73px]"
             />
+            </motion.div>
           </FadeUpHero>
         </div>
       </div>
       <FadeUp className="mt-10 flex items-center justify-center bg-[#944C22] px-4 py-6 sm:py-8">
-        <div className="flex flex-col items-center justify-center gap-3 text-center font-playfair text-lg font-bold text-white sm:flex-row sm:flex-wrap sm:gap-10 sm:text-2xl">
+        <div className="flex flex-col items-center justify-center gap-3 text-center font-playfair text-lg font-bold text-white sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-2 sm:text-xl lg:text-2xl">
           <span>Créations artisanales élégantes</span>
           <Image src="/Union.svg" width={24} height={24} alt="" aria-hidden className="hidden sm:block" />
           <span>Créations faites main</span>

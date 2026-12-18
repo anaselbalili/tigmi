@@ -4,21 +4,25 @@ import { FadeUp, ScaleFade } from '@/components/Reveal'
 
 const categories = [
   {
+    category: 'mobilier',
     title: "L'Assise\nMajestueuse",
     label: 'MOBILIER',
     image: '/mobiler.webp',
   },
   {
+    category: 'decoration',
     title: 'Guéridon\nAzur',
     label: 'DÉCORATION',
     image: '/decoration.webp',
   },
   {
+    category: 'luminaire',
     title: 'Lanterne\nÉclat Aura',
     label: 'LUMINAIRE',
     image: '/luminaire.webp',
   },
   {
+    category: 'maroquinerie',
     title: 'Besace\nHéritage',
     label: 'MAROQUINERIE',
     image: '/maroquinerie.webp',
@@ -53,7 +57,7 @@ export function CategoriesSection() {
           {categories.map((category, index) => (
             <ScaleFade key={category.label} delay={index * 0.06} className="w-full">
             <Link
-              href="/product-pages"
+              href={`/boutique?categorie=${category.category}`}
               aria-label={`${category.title.replace('\n', ' ')} — ${category.label.toLowerCase()}`}
               className="group relative block aspect-[368/704] max-h-[704px] w-full overflow-hidden rounded-[18px] shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#944C22] focus-visible:ring-offset-2"
             >

@@ -1,155 +1,147 @@
-/**
- * Navbar Component
- * Sticky header with logo, navigation links, and cart icon
- */
-
 'use client'
 
-import React, { useState } from 'react'
-import { ShoppingCart, UserRound, Menu, X } from 'lucide-react'
-import { useCartStore } from '@/lib/cartStore'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Heart, Menu, ShoppingCart, X } from 'lucide-react'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { useCartStore } from '@/lib/cartStore'
+
+const NAV_LINKS = [
+  { label: 'Boutique', href: '/boutique' },
+  { label: 'Favoris', href: '/favoris' },
+  // Absolute so it also works from other pages.
+  { label: 'Notre histoire', href: '/#our-story' },
+  { label: 'Contact', href: '/contact' },
+]
+
+function Badge({ count, className }: { count: number; className: string }) {
+  if (count <= 0) return null
+  return (
+    <span
+      className={`absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-inter text-[10px] font-bold leading-none text-white ${className}`}
+      aria-hidden
+    >
+      {count > 99 ? '99+' : count}
+    </span>
+  )
+}
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname()
   const totalItems = useCartStore((state) => state.totalItems)
+  const favoriteCount = useCartStore((state) => state.favorites.length)
   const isDrawerOpen = useCartStore((state) => state.isDrawerOpen)
   const openDrawer = useCartStore((state) => state.openDrawer)
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
 
-  const navLinks = [
-    { label: 'Boutique', href: '/product-pages' },
-    { label: 'Favoris', href: '#favorites' },
-    { label: 'Notre histoire', href: '#our-story' },
-    { label: 'Contact', href: '#contact' },
-  ]
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isMenuOpen])
 
-  const navLinkDesktopClassName =
-    'font-prata text-[16px] text-tigmi-stone hover:text-tigmi-gold underline-offset-[6px] decoration-tigmi-gold/90 hover:underline transition-colors duration-300'
-
-  const navLinkMobileClassName =
-    'block text-center font-prata text-[16px] text-white hover:text-tigmi-gold underline-offset-[6px] decoration-tigmi-gold/90 hover:underline transition-all duration-300 hover:scale-[1.02] py-3 cursor-pointer'
+  const isActive = (href: string) => !href.includes('#') && pathname.startsWith(href)
 
   return (
-    <nav
-      className="sticky top-0 z-30 border-b border-tigmi-border/40 bg-[#F4F2ED] text-tigmi-dark shadow-sm"
-    >
-      <div className="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-4">
-        <div className="flex items-center justify-between gap-4 py-4 sm:py-5 min-h-18">
-          <div className="flex items-center justify-between gap-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20">
-            <Image src="/logo.svg" alt="TIGMI — accueil" width={74} height={61} priority />
-          </Link>
+    <nav aria-label="Navigation principale" className="sticky top-0 z-30 border-b border-tigmi-border/40 bg-[#F4F2ED] text-tigmi-dark shadow-sm">
+      <div className="mx-auto max-w-[100rem] px-3 sm:px-4">
+        <div className="flex min-h-18 items-center justify-between gap-4 py-4 sm:py-5">
+          <div className="flex items-center gap-12 lg:gap-20">
+            <Link href="/" className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20">
+              <Image src="/logo.svg" alt="TIGMI — accueil" width={74} height={61} priority />
+            </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className={navLinkDesktopClassName}
-              >
-                {link.label}
-              </a>
-            ))}
+            <ul className="hidden gap-8 md:flex">
+              {NAV_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    className={`font-prata text-[16px] decoration-[#944C22]/80 underline-offset-[6px] transition-colors duration-300 hover:text-[#944C22] hover:underline ${
+                      isActive(link.href) ? 'text-[#944C22] underline' : 'text-tigmi-stone'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-</div>
-          {/* Right Section */}
-          <div className="flex items-center gap-8">
-          
+
+          <div className="flex items-center gap-5 sm:gap-7">
+            <Link
+              href="/favoris"
+              className="relative hidden rounded-md p-1 text-black transition-colors hover:text-[#944C22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 sm:block"
+              aria-label={`Favoris (${favoriteCount})`}
+            >
+              <Heart size={24} strokeWidth={2} />
+              <Badge count={favoriteCount} className="bg-[#944C22]" />
+            </Link>
 
             <button
               type="button"
               onClick={openDrawer}
-              className="relative rounded-md p-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
-              aria-label="Panier"
+              className="relative rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+              aria-label={`Panier (${totalItems} article${totalItems > 1 ? 's' : ''})`}
               aria-expanded={isDrawerOpen}
             >
               <ShoppingCart
                 size={26}
                 strokeWidth={2}
-                className={`transition-colors duration-300 ${
-                  isDrawerOpen
-                    ? 'text-[#944C22]'
-                    : 'text-black hover:text-[#944C22]'
-                }`}
+                className={`transition-colors duration-300 ${isDrawerOpen ? 'text-[#944C22]' : 'text-black hover:text-[#944C22]'}`}
               />
-              {totalItems > 0 && (
-                <span
-                  className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 font-inter text-[10px] font-bold leading-none text-white"
-                  aria-hidden
-                >
-                  {totalItems > 99 ? '99+' : totalItems}
-                </span>
-              )}
+              <Badge count={totalItems} className="bg-red-600" />
             </button>
+
             <button
               type="button"
-              className="rounded-md p-1 text-black transition-colors duration-300 hover:text-[#944C22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
-              aria-label="Connexion"
+              onClick={() => setIsMenuOpen(true)}
+              className="text-tigmi-dark transition-colors hover:text-tigmi-terracotta md:hidden"
+              aria-label="Ouvrir le menu"
+              aria-expanded={isMenuOpen}
             >
-              <UserRound size={24} strokeWidth={2} />
-            </button>
-
-
-
-              {/* Favorites Icon (Optional) 
-  <a
-              href="#favorites"
-              className="relative text-tigmi-sand hover:text-tigmi-gold transition-colors"
-              aria-label="View favorites"
-            >
-              <Image src="/bag.svg" alt="Bag" color='black' width={34} height={34} />
-              {favoriteCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-tigmi-terracotta text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                  {favoriteCount}
-                </span>
-              )}
-            </a>*/}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-tigmi-dark hover:text-tigmi-terracotta transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              <Menu size={26} />
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Reading progress: a thin terracotta line that fills as the page scrolls */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-[#944C22]"
+          style={{ scaleX: progress }}
+        />
+
         {isMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
-            {/* Blurred Background */}
-            <div 
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-              onClick={() => setIsMenuOpen(false)}
-            />
-            
-            {/* Full Page Menu */}
-            <div className="absolute inset-0 bg-tigmi-dark/95 flex flex-col items-center justify-center">
-              {/* Close Button */}
+          <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-tigmi-dark/95 backdrop-blur-sm">
               <button
+                type="button"
                 onClick={() => setIsMenuOpen(false)}
-                className="absolute top-6 right-6 text-white hover:text-tigmi-gold transition-colors"
-                aria-label="Close menu"
+                className="absolute right-6 top-6 text-white transition-colors hover:text-tigmi-gold"
+                aria-label="Fermer le menu"
               >
                 <X size={32} />
               </button>
-
-              {/* Menu Items */}
-              <div className="space-y-8">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className={navLinkMobileClassName}
-                  >
-                    {link.label}
-                  </a>
+              <ul className="space-y-6">
+                {[{ label: 'Accueil', href: '/' }, ...NAV_LINKS].map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block py-2 text-center font-prata text-xl text-white transition-colors hover:text-tigmi-gold"
+                    >
+                      {link.label}
+                      {link.href === '/favoris' && favoriteCount > 0 ? ` (${favoriteCount})` : ''}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         )}

@@ -1,119 +1,99 @@
-/**
- * CartDrawer Component
- * Right-sliding drawer showing cart items and order summary
- */
-
 'use client'
 
-import React from 'react'
-import { X, ShoppingBag } from 'lucide-react'
+import { useEffect } from 'react'
+import Link from 'next/link'
+import { ShoppingBag, X } from 'lucide-react'
 import { useCartStore } from '@/lib/cartStore'
+import { formatMAD } from '@/lib/products'
 import { CartItem } from './CartItem'
-import { Button } from './Button'
 
-interface CartDrawerProps {
-  onOrderClick?: () => void
-  className?: string
-}
-
-export function CartDrawer({ onOrderClick, className = '' }: CartDrawerProps) {
+/** Right-hand drawer with the cart contents. */
+export function CartDrawer({ onOrderClick }: { onOrderClick?: () => void }) {
   const items = useCartStore((state) => state.items)
   const isDrawerOpen = useCartStore((state) => state.isDrawerOpen)
   const closeDrawer = useCartStore((state) => state.closeDrawer)
-  const clearCart = useCartStore((state) => state.clearCart)
   const totalItems = useCartStore((state) => state.totalItems)
   const totalMAD = useCartStore((state) => state.totalMAD)
-  const totalEUR = useCartStore((state) => state.totalEUR)
+
+  useEffect(() => {
+    if (!isDrawerOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeDrawer()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isDrawerOpen, closeDrawer])
 
   if (!isDrawerOpen) return null
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className="fixed inset-0 bg-black/50 z-40"
-        onClick={closeDrawer}
-        role="presentation"
-      />
+      <div className="fixed inset-0 z-40 bg-black/50" onClick={closeDrawer} role="presentation" />
 
-      {/* Drawer */}
-      <div
-        className={`fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col overflow-hidden ${className}`}
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Panier"
+        className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col overflow-hidden bg-white shadow-2xl"
       >
-        {/* Header */}
-        <div className="bg-tigmi-dark text-tigmi-gold p-4 flex items-center justify-between">
-          <h2 className="font-garamond text-2xl font-semibold">
-            Your Cart ({totalItems})
-          </h2>
+        <div className="flex items-center justify-between bg-tigmi-dark p-4 text-tigmi-gold">
+          <h2 className="font-garamond text-2xl font-semibold">Votre panier ({totalItems})</h2>
           <button
+            type="button"
             onClick={closeDrawer}
-            className="text-tigmi-gold hover:text-white transition-colors"
-            aria-label="Close cart drawer"
+            className="text-tigmi-gold transition-colors hover:text-white"
+            aria-label="Fermer le panier"
           >
             <X size={24} />
           </button>
         </div>
 
-        {/* Content */}
         {items.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-            <ShoppingBag className="text-tigmi-border mb-4" size={48} />
-            <h3 className="font-garamond text-lg text-tigmi-dark mb-2">
-              Your cart is empty
-            </h3>
-            <p className="text-tigmi-stone mb-6">
-              Explore our collection of handcrafted Moroccan treasures
-            </p>
-            <Button variant="primary" onClick={closeDrawer}>
-              Continue Shopping
-            </Button>
+          <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+            <ShoppingBag className="mb-4 text-tigmi-border" size={48} />
+            <h3 className="mb-2 font-garamond text-xl text-tigmi-dark">Votre panier est vide</h3>
+            <p className="mb-6 text-tigmi-stone">Découvrez nos pièces façonnées à la main.</p>
+            <Link
+              href="/boutique"
+              onClick={closeDrawer}
+              className="rounded-full bg-[#944C22] px-6 py-2.5 font-inter font-medium text-white hover:opacity-90"
+            >
+              Voir la boutique
+            </Link>
           </div>
         ) : (
           <>
-            {/* Items List */}
-            <div className="flex-1 overflow-y-auto p-4">
+            <div className="flex-1 overflow-y-auto px-4" data-lenis-prevent>
               {items.map((item) => (
-                <CartItem key={item.product.id} item={item} />
+                <CartItem key={item.lineId} item={item} onNavigate={closeDrawer} />
               ))}
             </div>
 
-            {/* Footer */}
-            <div className="border-t-2 border-tigmi-border p-4 space-y-3 bg-tigmi-sand">
-              {/* Subtotal */}
-              <div className="space-y-1">
-                <div className="flex justify-between text-sm">
-                  <span className="text-tigmi-stone">Subtotal (MAD):</span>
-                  <span className="font-semibold text-tigmi-dark">{totalMAD}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-tigmi-stone">Subtotal (EUR):</span>
-                  <span className="font-semibold text-tigmi-dark">€{totalEUR}</span>
-                </div>
+            <div className="space-y-3 border-t-2 border-tigmi-border bg-tigmi-sand p-4">
+              <div className="flex justify-between font-inter">
+                <span className="text-tigmi-stone">Sous-total</span>
+                <span className="font-semibold text-tigmi-dark">{formatMAD(totalMAD)}</span>
               </div>
-
-              {/* Buttons */}
-              <div className="space-y-2 pt-2">
-                <Button
-                  variant="primary"
-                  className="w-full"
-                  onClick={() => {
-                    onOrderClick?.()
-                    closeDrawer()
-                  }}
-                >
-                  Place Order
-                </Button>
-                <button
-                  onClick={clearCart}
-                  className="w-full text-tigmi-stone hover:text-tigmi-terracotta transition-colors text-sm font-medium"
-                >
-                  Clear Cart
-                </button>
-              </div>
+              <p className="text-xs text-tigmi-stone">Livraison confirmée avec vous après la commande.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  closeDrawer()
+                  onOrderClick?.()
+                }}
+                className="w-full rounded-full bg-[#944C22] py-3 font-inter font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Commander
+              </button>
+              <Link
+                href="/panier"
+                onClick={closeDrawer}
+                className="block text-center font-inter text-sm font-medium text-[#944C22] hover:underline"
+              >
+                Voir le panier
+              </Link>
             </div>
           </>
         )}
-      </div>
+      </aside>
     </>
   )
 }

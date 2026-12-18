@@ -112,7 +112,7 @@ function OrderModalContent({
 
       {/* Modal */}
       <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${className}`}>
-        <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" data-lenis-prevent>
           {/* Header */}
           <div className="bg-tigmi-dark text-tigmi-gold p-6 flex items-center justify-between sticky top-0">
             <div>
@@ -278,9 +278,10 @@ function OrderModalContent({
                   ) : (
                     <div className="space-y-2 mb-4">
                       {cartItems?.map((item) => (
-                        <div key={item.product.id} className="flex justify-between text-sm">
+                        <div key={item.lineId} className="flex justify-between text-sm">
                           <span className="text-tigmi-stone">
-                            {item.product.name} x{item.quantity}
+                            {item.product.name}
+                            {item.color ? ` (${item.color})` : ''} x{item.quantity}
                           </span>
                           <span className="font-semibold text-tigmi-dark">
                             {item.product.priceMAD * item.quantity}

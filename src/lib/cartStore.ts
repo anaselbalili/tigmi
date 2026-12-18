@@ -8,6 +8,8 @@
 import { create } from 'zustand'
 import type { CartItem, CartStore } from '@/types'
 
+export const cartLineId = (productId: string, color?: string) => `${productId}::${color ?? ''}`
+
 export const useCartStore = create<CartStore>((set, get) => {
   const calculateTotals = (items: CartItem[]) => ({
     totalItems: items.reduce((sum, item) => sum + item.quantity, 0),
@@ -39,55 +41,33 @@ export const useCartStore = create<CartStore>((set, get) => {
     totalMAD: 0,
     totalEUR: 0,
 
-    addItem: (product, note) => {
+    addItem: (product, quantity = 1, color) => {
+      const lineId = cartLineId(product.id, color)
       set((state) => {
-        const existingItem = state.items.find((item) => item.product.id === product.id)
-
-        if (existingItem) {
-          const nextItems = state.items.map((item) =>
-            item.product.id === product.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          )
-          return {
-            items: nextItems,
-            ...calculateTotals(nextItems),
-          }
-        }
-
-        const nextItems = [...state.items, { product, quantity: 1, note }]
-        return {
-          items: nextItems,
-          ...calculateTotals(nextItems),
-        }
+        const exists = state.items.some((item) => item.lineId === lineId)
+        const nextItems = exists
+          ? state.items.map((item) =>
+              item.lineId === lineId ? { ...item, quantity: item.quantity + quantity } : item
+            )
+          : [...state.items, { lineId, product, quantity, color }]
+        return { items: nextItems, ...calculateTotals(nextItems) }
       })
     },
 
-    removeItem: (productId) => {
+    removeItem: (lineId) => {
       set((state) => {
-        const nextItems = state.items.filter((item) => item.product.id !== productId)
-        return {
-          items: nextItems,
-          ...calculateTotals(nextItems),
-        }
+        const nextItems = state.items.filter((item) => item.lineId !== lineId)
+        return { items: nextItems, ...calculateTotals(nextItems) }
       })
     },
 
-    updateQuantity: (productId, quantity) => {
+    updateQuantity: (lineId, quantity) => {
       set((state) => {
         const nextItems =
           quantity <= 0
-            ? state.items.filter((item) => item.product.id !== productId)
-            : state.items.map((item) =>
-                item.product.id === productId
-                  ? { ...item, quantity }
-                  : item
-              )
-
-        return {
-          items: nextItems,
-          ...calculateTotals(nextItems),
-        }
+            ? state.items.filter((item) => item.lineId !== lineId)
+            : state.items.map((item) => (item.lineId === lineId ? { ...item, quantity } : item))
+        return { items: nextItems, ...calculateTotals(nextItems) }
       })
     },
 

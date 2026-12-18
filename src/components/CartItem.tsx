@@ -1,96 +1,76 @@
-/**
- * CartItem Component
- * Displays a single item in the cart with quantity controls
- */
-
 'use client'
 
-import React from 'react'
-import { Plus, Minus, X } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Minus, Plus, X } from 'lucide-react'
 import type { CartItem as CartItemType } from '@/types'
 import { useCartStore } from '@/lib/cartStore'
+import { formatMAD } from '@/lib/products'
 
-interface CartItemProps {
-  item: CartItemType
-  className?: string
-}
-
-export function CartItem({ item, className = '' }: CartItemProps) {
+/** One cart line: photo, name, colour, quantity stepper, line total. */
+export function CartItem({ item, onNavigate }: { item: CartItemType; onNavigate?: () => void }) {
   const updateQuantity = useCartStore((state) => state.updateQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
-
-  const handleIncrease = () => {
-    updateQuantity(item.product.id, item.quantity + 1)
-  }
-
-  const handleDecrease = () => {
-    updateQuantity(item.product.id, item.quantity - 1)
-  }
-
-  const handleRemove = () => {
-    removeItem(item.product.id)
-  }
-
-  const totalMAD = item.product.priceMAD * item.quantity
-  const totalEUR = item.product.priceEUR * item.quantity
+  const { product } = item
+  const href = `/produits/${product.id}`
 
   return (
-    <div className={`flex gap-4 py-4 border-b border-tigmi-border last:border-0 ${className}`}>
-      {/* Product Image Placeholder */}
-      <div className="w-16 h-16 bg-tigmi-leather/10 rounded-lg flex-shrink-0 flex items-center justify-center">
-        <span className="text-tigmi-stone text-xs text-center px-1">
-          {item.product.category}
-        </span>
-      </div>
+    <div className="flex gap-4 border-b border-tigmi-border py-4 last:border-0">
+      <Link
+        href={href}
+        onClick={onNavigate}
+        className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3EEE7]"
+        tabIndex={-1}
+        aria-hidden
+      >
+        <Image src={product.images[0]} alt="" fill sizes="80px" className="object-cover" />
+      </Link>
 
-      {/* Product Info */}
-      <div className="flex-1 min-w-0">
-        <h4 className="font-garamond font-semibold text-tigmi-dark text-sm mb-1">
-          {item.product.name}
+      <div className="min-w-0 flex-1">
+        <h4 className="font-garamond text-base font-semibold leading-tight text-tigmi-dark">
+          <Link href={href} onClick={onNavigate} className="hover:text-[#944C22]">
+            {product.name}
+          </Link>
         </h4>
-        <p className="text-tigmi-stone text-xs mb-2">
-          {item.product.artisan}, {item.product.region}
+        <p className="mt-0.5 text-xs text-tigmi-stone">
+          {item.color ? `Couleur : ${item.color}` : `${product.artisan}, ${product.region}`}
         </p>
 
-        {/* Quantity Controls */}
-        <div className="flex items-center gap-2 bg-tigmi-sand rounded-lg w-fit px-2 py-1">
+        <div className="mt-2 flex w-fit items-center gap-2 rounded-full bg-tigmi-sand px-2 py-1">
           <button
-            onClick={handleDecrease}
-            className="text-tigmi-stone hover:text-tigmi-terracotta transition-colors"
-            aria-label="Decrease quantity"
+            type="button"
+            onClick={() => updateQuantity(item.lineId, item.quantity - 1)}
+            className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+            aria-label={`Retirer un ${product.name}`}
           >
-            <Minus size={16} />
+            <Minus size={15} />
           </button>
-          <span className="text-tigmi-dark font-semibold min-w-[20px] text-center text-sm">
+          <span className="min-w-[20px] text-center text-sm font-semibold text-tigmi-dark" aria-live="polite">
             {item.quantity}
           </span>
           <button
-            onClick={handleIncrease}
-            className="text-tigmi-stone hover:text-tigmi-terracotta transition-colors"
-            aria-label="Increase quantity"
+            type="button"
+            onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
+            className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+            aria-label={`Ajouter un ${product.name}`}
           >
-            <Plus size={16} />
+            <Plus size={15} />
           </button>
         </div>
       </div>
 
-      {/* Price & Remove */}
       <div className="flex flex-col items-end justify-between">
         <button
-          onClick={handleRemove}
-          className="text-tigmi-stone hover:text-tigmi-terracotta transition-colors flex-shrink-0"
-          aria-label="Remove item"
+          type="button"
+          onClick={() => removeItem(item.lineId)}
+          className="text-tigmi-stone transition-colors hover:text-tigmi-terracotta"
+          aria-label={`Supprimer ${product.name} du panier`}
         >
-          <X size={20} />
+          <X size={18} />
         </button>
-        <div className="text-right">
-          <p className="font-semibold text-tigmi-dark text-sm">
-            {totalMAD} MAD
-          </p>
-          <p className="text-tigmi-stone text-xs">
-            €{totalEUR}
-          </p>
-        </div>
+        <p className="whitespace-nowrap text-sm font-semibold text-tigmi-dark">
+          {formatMAD(product.priceMAD * item.quantity)}
+        </p>
       </div>
     </div>
   )

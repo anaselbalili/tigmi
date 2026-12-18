@@ -141,7 +141,7 @@ type CartLine = { productId: string; color?: string; quantity: number }
 | Lot | Contenu | Résultat |
 |---|---|---|
 | **0 — Assainissement** ✅ (03/12/2026) | Retirer `.history/` de Git, corriger les 5 erreurs de lint, réinstaller les dépendances, compresser les images/vidéo | Repo propre, build + lint verts, site léger |
-| **1 — Données & navigation** | Source produits unique, catégories cohérentes, prix alignés, liens réparés, `/boutique`, `/panier`, `/favoris`, 404 | Tous les liens fonctionnent |
+| **1 — Données & navigation** ✅ (18/12/2026) | Source produits unique, catégories cohérentes, prix alignés, liens réparés, `/boutique`, `/panier`, `/favoris`, 404 | Tous les liens fonctionnent |
 | **2 — Panier & commande** | Persistance, variantes, miniatures, API commande validée + e-mail + WhatsApp, n° de commande | Une commande arrive réellement au gérant |
 | **3 — Finitions** | Interface 100 % FR, responsive 360 px, accessibilité, SEO, newsletter, contact | Lighthouse ≥ 85/90 |
 | **4 — Mise en ligne** | README portfolio, captures, déploiement Vercel, domaine | URL publique dans le portfolio |
@@ -158,24 +158,24 @@ ou Prisma + PostgreSQL), comptes clients, suivi de commande, version anglaise / 
 | 2 | 🔴 ✅ | `public/` pèse **278 Mo** : SVG de 10 à 41 Mo (images bitmap intégrées), vidéo de 88 Mo, `pattern.png` de 14 Mo | `public/` |
 | 3 | 🔴 ✅ | Lint en échec : 5 erreurs (setState dans un effet ×2, caractères non échappés ×3) | `OrderModal.tsx`, `FavoritesSection.tsx`, `Testimonials.tsx` |
 | 4 | 🟠 ✅ | Le CTA du Hero pointe vers `#featured-products`, section désactivée | `HeroSection.tsx` |
-| 5 | 🟠 | Liens navbar « Favoris » (`#favorites`) et « Contact » (`#contact`) morts : sections commentées | `Navbar.tsx`, `page.tsx` |
-| 6 | 🟠 | Ancres de la navbar relatives (`#our-story`) : ne fonctionnent pas hors de l'accueil | `Navbar.tsx` |
-| 7 | 🟠 | `cart-page.tsx` n'est pas une route Next.js : la page panier est inaccessible | `src/app/cart-page.tsx` |
-| 8 | 🟠 | Prix incohérents : Assise 1 800 Dh dans le catalogue contre 1 650 Dh dans les données | `product-pages/page.tsx` |
+| 5 | 🟠 ✅ | Liens navbar « Favoris » (`#favorites`) et « Contact » (`#contact`) morts : sections commentées | `Navbar.tsx`, `page.tsx` |
+| 6 | 🟠 ✅ | Ancres de la navbar relatives (`#our-story`) : ne fonctionnent pas hors de l'accueil | `Navbar.tsx` |
+| 7 | 🟠 ✅ | `cart-page.tsx` n'est pas une route Next.js : la page panier est inaccessible | `src/app/cart-page.tsx` |
+| 8 | 🟠 ✅ | Prix incohérents : Assise 1 800 Dh dans le catalogue contre 1 650 Dh dans les données | `product-pages/page.tsx` |
 | 9 | 🟠 | Panier non persistant : il est vidé à chaque rechargement | `cartStore.ts` |
-| 10 | 🟠 | Fiche produit : couleur et quantité non ajoutées au panier ; pas de bouton « Ajouter au panier » | `produits/[id]/page.tsx` |
+| 10 | 🟠 ✅ | Fiche produit : couleur et quantité non ajoutées au panier ; pas de bouton « Ajouter au panier » | `produits/[id]/page.tsx` |
 | 11 | 🟠 | Le serveur fait confiance aux totaux envoyés par le client | `api/order/route.ts` |
-| 12 | 🟡 | Catégories incohérentes (Besace = `baskets`, Guéridon = `mirrors`) ; `data.ts` référence 6 images inexistantes (`/images/product-*.jpg`) | `lib/` |
-| 13 | 🟡 | Produits similaires : « Explorer la pièce » mène au catalogue, pas à la fiche | `produits/[id]/page.tsx` |
-| 14 | 🟡 | L'ajout au panier depuis le catalogue ne donne aucun retour (le tiroir ne s'ouvre pas) | `product-pages/page.tsx` |
-| 15 | 🟡 | Newsletter du footer : `action="#"` ; bouton compte sans action | `Footer.tsx`, `Navbar.tsx` |
-| 16 | 🟡 | Interface mixte FR/EN ; `lang="en"` et `locale: en_US` | `layout.tsx`, panier, commande |
+| 12 | 🟡 ✅ | Catégories incohérentes (Besace = `baskets`, Guéridon = `mirrors`) ; `data.ts` référence 6 images inexistantes (`/images/product-*.jpg`) | `lib/` |
+| 13 | 🟡 ✅ | Produits similaires : « Explorer la pièce » mène au catalogue, pas à la fiche | `produits/[id]/page.tsx` |
+| 14 | 🟡 ✅ | L'ajout au panier depuis le catalogue ne donne aucun retour (le tiroir ne s'ouvre pas) | `product-pages/page.tsx` |
+| 15 | 🟡 | Newsletter du footer : `action="#"` (bouton compte retiré au Lot 1) | `Footer.tsx`, `Navbar.tsx` |
+| 16 | 🟡 | Interface mixte FR/EN ; `lang="en"` et `locale: en_US` (Lot 1 : `lang`, métadonnées, panier → FR ; reste : fenêtre de commande) | `layout.tsx`, panier, commande |
 | 17 | 🟡 ✅ | Largeurs fixes (cartes Univers 368×704 px, encart avis 290 px) : débordement sur mobile | `CategoriesSection.tsx`, `HeroSection.tsx` |
-| 18 | 🟡 | Miniature du panier = nom de catégorie au lieu de l'image | `CartItem.tsx` |
+| 18 | 🟡 ✅ | Miniature du panier = nom de catégorie au lieu de l'image | `CartItem.tsx` |
 | 19 | 🟡 ✅ | `.history/` (533 fichiers de l'historique local de VS Code) est versionné dans Git | racine |
 | 20 | ⚪ ✅ | `node_modules` installé sur un autre OS (binaire SWC macOS manquant) → `npm ci` requis | racine |
 | 21 | ⚪ | README par défaut de create-next-app | `README.md` |
-| 22 | 🟠 | « L'Assise Majestueuse » (tabouret) s'affiche avec la photo d'une table en zellige (`product1`) | `heritageProducts.ts` |
+| 22 | 🟠 ✅ | « L'Assise Majestueuse » (tabouret) s'affiche avec la photo d'une table en zellige (`product1`) | `heritageProducts.ts` |
 
 **Constat global** : le build de production **passe** (TypeScript OK, 5 routes générées).
 La vitrine est visuellement aboutie ; ce qui manque, c'est le tunnel de commande réel,

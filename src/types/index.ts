@@ -3,24 +3,33 @@
  * Defines core types for products, cart items, and order forms
  */
 
-export type ProductCategory = 'mirrors' | 'rugs' | 'pottery' | 'lanterns' | 'baskets'
+export type ProductCategory = 'mobilier' | 'decoration' | 'luminaire' | 'maroquinerie'
 
 export type Product = {
+  /** Also the URL slug: /produits/{id} */
   id: string
   name: string
   priceMAD: number
   priceEUR: number
   category: ProductCategory
+  /** One-line pitch shown on cards. */
   description: string
-  imageUrl: string
+  /** First image is the main one (cards, cart). */
+  images: string[]
   artisan: string
   region: string
+  details: string[]
+  technicalSheet: { label: string; value: string }[]
+  colorOptions: { name: string; hex: string }[]
+  reviews: { author: string; text: string; rating: number }[]
 }
 
 export type CartItem = {
+  /** product id + colour: the same product in two colours makes two lines */
+  lineId: string
   product: Product
   quantity: number
-  note?: string
+  color?: string
 }
 
 export type OrderFormData = {
@@ -37,9 +46,9 @@ type CartStore = {
   favorites: string[]
   isDrawerOpen: boolean
 
-  addItem: (product: Product, note?: string) => void
-  removeItem: (productId: string) => void
-  updateQuantity: (productId: string, quantity: number) => void
+  addItem: (product: Product, quantity?: number, color?: string) => void
+  removeItem: (lineId: string) => void
+  updateQuantity: (lineId: string, quantity: number) => void
   clearCart: () => void
   openDrawer: () => void
   closeDrawer: () => void

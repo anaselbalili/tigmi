@@ -18,7 +18,7 @@ const MATERIALS: Material[] = [
     caption: 'Lumière et géométrie en cuivre.',
     image: '/harmonie/lanterne.webp',
     alt: 'Lanterne marocaine en cuivre ciselé',
-    href: '/produits/heritage-2',
+    href: '/produits/lanterne-eclat-aura',
     box: { width: '30%', height: '72%' },
   },
   {
@@ -26,7 +26,7 @@ const MATERIALS: Material[] = [
     caption: 'Le confort du cuir gravé main.',
     image: '/harmonie/pouf.webp',
     alt: 'Pouf en cuir gravé sur pied en bois sculpté',
-    href: '/produits/heritage-1',
+    href: '/produits/assise-signature',
     box: { width: '53%', height: '67%' },
   },
   {
@@ -34,7 +34,7 @@ const MATERIALS: Material[] = [
     caption: 'La chaleur du bois en lignes épurées.',
     image: '/harmonie/table.webp',
     alt: 'Table basse ronde en cuivre martelé et bois',
-    href: '/product-pages',
+    href: '/boutique?categorie=mobilier',
     box: { width: '73%', height: '70%' },
   },
   {
@@ -42,7 +42,7 @@ const MATERIALS: Material[] = [
     caption: 'Maroquinerie fine et authentique.',
     image: '/harmonie/besace.webp',
     alt: 'Besace en cuir bleu canard',
-    href: '/produits/heritage-3',
+    href: '/produits/besace-heritage',
     box: { width: '65%', height: '50%' },
   },
 ]

@@ -5,14 +5,14 @@ import { FadeUp } from '@/components/Reveal'
 const IG_URL = 'https://instagram.com/TIGMI_space'
 
 /** Fixed side tiles 323px wide; stack column grows to fill row (aligns with section width). */
-const IG_FIXED_TILE_SIZES = '(min-width: 768px) 323px, 100vw'
-const IG_STACK_IMAGE_SIZES = '(min-width: 768px) min(50vw, 900px), 100vw'
+const IG_FIXED_TILE_SIZES = '(min-width: 1280px) 323px, (min-width: 640px) 50vw, 100vw'
+const IG_STACK_IMAGE_SIZES = '(min-width: 1280px) min(50vw, 900px), (min-width: 640px) 50vw, 100vw'
 
 const igFixedTileClass =
-  'md:h-[596px] md:w-[323px] md:min-h-0 md:max-w-none md:shrink-0'
+  'sm:h-[420px] xl:h-[596px] xl:w-[323px] xl:min-h-0 xl:shrink-0'
 
 const igStackColumnClass =
-  'w-full md:h-[596px] md:min-h-0 md:min-w-0 md:flex-1 md:max-w-none'
+  'w-full sm:h-[420px] xl:h-[596px] xl:min-h-0 xl:min-w-0 xl:flex-1'
 
 export function InstagramSection() {
   return (
@@ -39,8 +39,8 @@ export function InstagramSection() {
             <div className="hidden md:block" />
           </div>
 
-          {/* md+: three fixed 323×596 tiles + middle stack flexes to full remaining width */}
-          <div className="flex flex-col gap-4 md:w-full md:flex-row md:flex-nowrap md:gap-4">
+          {/* 1 col on phones, 2×2 grid on tablets, xl+: three fixed 323×596 tiles + a flexible stack */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:flex xl:flex-row xl:flex-nowrap">
             <a
               href={IG_URL}
               target="_blank"
@@ -68,7 +68,7 @@ export function InstagramSection() {
             </a>
 
             <div className={`flex min-h-70 flex-col gap-4 ${igStackColumnClass}`}>
-              <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
+              <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl sm:min-h-0">
                 <Image
                   src="/igimage.webp"
                   alt="Publication Instagram TIGMI"
@@ -77,7 +77,7 @@ export function InstagramSection() {
                   sizes={IG_STACK_IMAGE_SIZES}
                 />
               </article>
-              <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl md:min-h-0">
+              <article className="relative min-h-40 flex-1 overflow-hidden rounded-2xl sm:min-h-0">
                 <Image
                   src="/website.png"
                   alt="Publication Instagram : le site TIGMI"

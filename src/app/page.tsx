@@ -6,7 +6,6 @@ import { CategoriesSection } from './CategoriesSection'
 import { HeritageCollectionSection } from './HeritageCollectionSection'
 import { ExperienceTigmiSection } from './ExperienceTigmiSection'
 import { InstagramSection } from './InstagramSection'
-import { Footer } from './Footer'
 
 export default function Home() {
   return (
@@ -18,13 +17,7 @@ export default function Home() {
       <CategoriesSection />
       <HeritageCollectionSection />
       <ExperienceTigmiSection />
-      {/* <FavoritesSection /> */}
       <InstagramSection />
-     {/* <FeaturedProducts /> */}
-     {/* <WhyUs /> */}
-      {/* <Testimonials /> */}
-   {/*   <Newsletter /> */}
-      <Footer />
     </>
   )
 }

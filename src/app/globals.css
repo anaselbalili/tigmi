@@ -15,10 +15,35 @@
   /* Prata: Next injects --font-prata-loaded on <html>; theme token avoids name clash with Tailwind’s font-prata utility */
   --font-prata: var(--font-prata-loaded), ui-serif, Georgia, serif;
   --font-playfair: var(--font-playfair-display), Georgia, 'Times New Roman', serif;
+  /* Brand colours (Tailwind v4 does not read tailwind.config.ts, so they live here) */
+  --color-tigmi-dark: #2C1810;
+  --color-tigmi-terracotta: #C17B3C;
+  --color-tigmi-gold: #E8C97A;
+  --color-tigmi-sand: #FBF7F0;
+  --color-tigmi-leather: #6B3F2A;
+  --color-tigmi-teal: #1E5C4B;
+  --color-tigmi-stone: #8B6E52;
+  --color-tigmi-border: #E8D5B8;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Native smooth anchors only as a fallback; Lenis (html.lenis) takes over scrolling when active. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {

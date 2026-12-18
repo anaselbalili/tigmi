@@ -7,6 +7,7 @@ import {
 } from 'next/font/google'
 import './globals.css'
 import { LayoutClient } from './LayoutClient'
+import { Footer } from '@/components/Footer'
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin', 'latin-ext'],
@@ -32,14 +33,17 @@ const playfairDisplay = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Tigmi — Moroccan Home Décor',
+  title: {
+    default: 'TIGMI — Artisanat marocain d’exception',
+    template: '%s | TIGMI',
+  },
   description:
-    'Authentic handcrafted Moroccan home décor including zellige mirrors, Berber rugs, tadelakt pottery, copper lanterns, and handwoven baskets created by artisans across Morocco.',
+    'Mobilier, luminaires, décoration et maroquinerie façonnés à la main par des maîtres artisans marocains. Cuivre, zellige, cuir et cèdre.',
   openGraph: {
-    title: 'Tigmi — Moroccan Home Décor',
-    description: 'Discover authentic handcrafted Moroccan treasures',
+    title: 'TIGMI — Artisanat marocain d’exception',
+    description: 'Des pièces uniques façonnées à la main, entre tradition et modernité.',
     type: 'website',
-    locale: 'en_US',
+    locale: 'fr_FR',
   },
 }
 
@@ -50,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${cormorantGaramond.variable} ${inter.variable} ${prata.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body 
@@ -63,7 +67,7 @@ export default function RootLayout({
           backgroundSize: '1000px 550px',
         }}
       >
-        <LayoutClient>{children}</LayoutClient>
+        <LayoutClient footer={<Footer />}>{children}</LayoutClient>
       </body>
     </html>
   )
